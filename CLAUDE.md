@@ -1,10 +1,14 @@
 @AGENTS.md
 
-# Стек
+# Проєкт і стек
+
+UI/UX-портфоліо (Anastasi-Design): дизайнерка мобільних інтерфейсів показує навчальні кейси, спосіб роботи й орієнтовні ціни. Сайт двомовний (UA/EN).
 
 - Next.js (App Router)
 - TypeScript
-- Tailwind CSS
+- Tailwind CSS v4 (токени оголошені в `@theme`, стандартні шкали кольорів/тексту/радіусів скинуті)
+- Storybook — документація дизайн-системи окремо від сайту
+- Деплой на Vercel
 
 # Робота з Git
 
@@ -12,30 +16,67 @@
 - Нових гілок не створюй, поки я прямо не попрошу.
 - Пуш у `main` публікує сайт (Vercel деплоїть кожен пуш автоматично), тому перед пушем завжди питай мене.
 
-# Токени
+# Кольори
 
-Оголошені в `@theme` у `src/app/globals.css`. Стандартні шкали Tailwind для кольорів, розмірів тексту й радіусів скинуто (`--color-*: initial`, `--text-*: initial`, `--radius-*: initial`) — є тільки токени нижче.
+Токени `--color-*` у `@theme` (`src/app/globals.css`). Стандартна палітра Tailwind скинута (`--color-*: initial`) — існують тільки ці кольори.
 
-- Кольори (`--color-*`): `canvas`, `surface`, `line`, `accent`, `ink`, `ink-muted`, `danger`.
-- Розміри тексту (`--text-*`, кожен з парами `--line-height`, `--letter-spacing`, `--font-weight`): `body` (30px), `lead` (35px), `caption` (40px), `display` (60px).
-- Радіуси (`--radius-*`): `control` (кнопки, поля), `card` (картки) — обидва 0, бо кути в макеті прямі.
-- Пропорції (`--aspect-*`): `illustration` (584/427) — додається до стандартних пропорцій Tailwind, вони не скинуті. Токена `aspect-cover` поки немає: на макеті ще не було обкладинки картки, додамо, коли з'явиться приклад.
-- `--spacing-section` (109px) — лише для розмітки сторінок (відступ між великими секціями), не для компонентів. Інші відступи окремих токенів не мають — беремо кроки Tailwind 8/12/16/24/32 (`p-2`, `p-3`, `p-4`, `p-6`, `p-8`).
-- Шрифти підключені через `next/font` у `src/app/fonts.ts` (`subsets: ['latin', 'cyrillic']`), використані в `src/app/layout.tsx`: `--font-display` (Jersey 25), `--font-mono` (JetBrains Mono).
+| Токен | Клас (приклад) | Для чого |
+| --- | --- | --- |
+| `canvas` | `bg-canvas` | фон сторінки |
+| `surface` | `bg-surface` | картки, поля форми |
+| `line` | `border-line` | декоративні лінії й рамки карток |
+| `accent` | `bg-accent` | акцент (активний стан, головна дія) |
+| `ink` | `text-ink` | основний текст |
+| `ink-muted` | `text-ink-muted` | приглушений текст; також межа поля й кнопки без заливки (не `line`) |
+| `danger` | `text-danger`, `border-danger` | помилка |
+
+# Типографіка
+
+Токени `--text-*` у `@theme`, кожен з парами `--line-height`, `--letter-spacing`, `--font-weight`. Стандартна шкала Tailwind скинута (`--text-*: initial`).
+
+| Токен | Клас | Розмір | Line-height |
+| --- | --- | --- | --- |
+| `body` | `text-body` | 30px | normal |
+| `lead` | `text-lead` | 35px | 38px |
+| `caption` | `text-caption` | 40px | normal |
+| `display` | `text-display` | 60px | 54px |
+
+Шрифти підключені через `next/font` у `src/app/fonts.ts`, застосовані в `src/app/layout.tsx`:
+
+- `--font-display` (клас `font-display`) — Jersey 25. Тільки субсет `latin` — у шрифту немає `cyrillic`, кирилиця показується запасним шрифтом.
+- `--font-mono` (клас `font-mono`) — JetBrains Mono, субсети `latin` і `cyrillic`.
+
+Клас розміру (`text-display`) не задає шрифт — завжди додавай `font-display` або `font-mono` поруч, наприклад `font-display text-display`.
+
+# Відступи, радіуси й пропорції
+
+- Радіуси (`--radius-*`): `rounded-control` (кнопки, поля), `rounded-card` (картки) — обидва 0px, бо кути в макеті прямі. Стандартна шкала Tailwind скинута.
+- Пропорції (`--aspect-*`): `aspect-illustration` (584/427). Стандартні пропорції Tailwind не скинуті, ними теж можна користуватись. `aspect-cover` (обкладинка картки) поки не оголошено.
+- `--spacing-section` (109px, клас `gap-section`/`p-section` тощо) — лише для розмітки сторінок (відступ між великими секціями), не для компонентів.
+- Відступи в компонентах (`p`, `gap`, `px`, `py` тощо) — тільки кроки Tailwind 8/12/16/24/32px, тобто класи `p-2`, `p-3`, `p-4`, `p-6`, `p-8`. Інших чисел (наприклад `p-5`, `gap-1`, `px-10`) немає.
 
 # Компоненти
 
-- `Button` (`src/components/Button.tsx`) — кнопка дії (`primary`/`secondary`).
-- `FormField` (`src/components/FormField.tsx`) — текстове поле форми з підписом.
-- `Navigation` (`src/components/Navigation.tsx`) — пункти меню сайту в шапці.
-- `LanguageSwitch` (`src/components/LanguageSwitch.tsx`) — перемикач мови сайту UA/EN у шапці.
+Лежать у `src/components/`, кожен має історію й docs у Storybook (`<Компонент>.stories.tsx` поруч із компонентом).
 
-Деталі кожного — у його Storybook docs.
+- **Button** (`Button.tsx`) — кнопка дії. Пропи: `variant` (`primary` — залита `accent`; `secondary` — межа `ink-muted`, без заливки), `size` (`md`/`lg`), `href` (якщо передано — рендериться `<a>` замість `<button>`, для переходу на іншу сторінку чи зовнішній ресурс), `disabled`/`disabledReason`. Стани: default, hover (`opacity-90` для `primary`, межа темніє до `ink` для `secondary`), focus (`outline-ink`), disabled (`aria-disabled` + пояснення під кнопкою, не атрибут `disabled`).
+- **FormField** (`FormField.tsx`) — текстове поле з підписом. Пропи: `label`, `error`/`errorMessage`, `disabled`. Стани: default, hover, focus, error (межа `danger`, текст помилки з іконкою), disabled.
+- **Navigation** (`Navigation.tsx`) — пункти меню в шапці. Пропи: `items` (`label`, `href`), `activeHref`. На вузькому екрані згортається в кнопку `Button variant="secondary"` («Меню»). Стани: default (`ink-muted`), hover (`surface`/`ink`), focus (`outline-ink`), активний пункт (`ink` + підкреслення + `aria-current`).
+- **LanguageSwitch** (`LanguageSwitch.tsx`) — перемикач мови UA/EN. Пропи: `value` (`"UA" | "EN"`), `onChange`. Стани: активний варіант (`bg-accent`, `aria-pressed`), неактивний (`ink-muted`), hover, focus.
 
 # Правила
 
-Заповнимо далі.
+- Кольори, розміри тексту, радіуси й пропорції — тільки з токенів вище. Нових кольорів не додавати.
+- Класів, яких немає в `@theme`, не використовувати: стандартні класи Tailwind поза системою (`text-white`, `bg-black`, `text-sm`, `rounded-lg` тощо) після скидання шкал мовчки не працюють.
+- Довільні значення в квадратних дужках заборонені: `p-[13px]`, `h-[150px]`, `text-[#b792e2]` тощо.
+- Відступи в компонентах — тільки кроки 8/12/16/24/32px (`p-2`/`p-3`/`p-4`/`p-6`/`p-8`). Токени розкладки сторінки (`--spacing-section`) — тільки на сторінках, не в компонентах.
+- Для екрана чи компонента спершу бери готовий компонент зі списку вище, а не пиши заново. Якщо потрібного компонента немає — не вигадуй його, спитай.
+- Кожен інтерактивний елемент має стани `default`, `hover`, `focus`, `disabled`; поле форми — ще й `error`.
+- Вимкнена кнопка позначається через `aria-disabled` з поясненням (`disabledReason`), а не атрибутом `disabled` — лишається доступною для фокусу з клавіатури.
+- Картинки лежать у `src/assets/` і імпортуються (`import img from "@/assets/..."`), не підключаються рядковим шляхом із `public/`.
+- Змінив пропси, варіанти чи стани компонента — онови його історію (`.stories.tsx`) і docs у тому самому кроці.
 
 # Посилання
 
 - План сайту: [docs/plan-sajtu-portfolio.html](docs/plan-sajtu-portfolio.html)
+- Storybook (документація дизайн-системи): `npm run storybook` → http://localhost:6006. Сторінка токенів — `src/foundations/Tokens.mdx` (Foundations/Tokens).
