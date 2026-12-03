@@ -16,7 +16,7 @@ export default function Header() {
   const [locale, setLocale] = useState<Locale>("EN");
 
   return (
-    <header className="flex flex-wrap items-center gap-4 px-6 py-6 sm:px-10">
+    <header className="flex flex-wrap items-center gap-4 px-6 py-6 sm:px-8">
       <span className="font-display text-body">Anastasi-Design</span>
 
       <div className="ml-auto flex flex-wrap items-center gap-6">

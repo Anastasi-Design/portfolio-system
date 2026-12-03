@@ -28,10 +28,10 @@ export function LanguageSwitch({ value, onChange }: LanguageSwitchProps) {
     <div
       role="group"
       aria-label="Мова сайту"
-      className="inline-flex items-center gap-1 font-display text-body"
+      className="inline-flex items-center gap-2 font-display text-body"
     >
       {locales.map((locale, index) => (
-        <div key={locale} className="flex items-center gap-1">
+        <div key={locale} className="flex items-center gap-2">
           {index > 0 ? (
             <span aria-hidden="true" className="text-ink-muted">
               /
@@ -41,7 +41,7 @@ export function LanguageSwitch({ value, onChange }: LanguageSwitchProps) {
             type="button"
             aria-pressed={value === locale}
             onClick={() => onChange(locale)}
-            className={`rounded-control px-2 py-1 transition-colors focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
+            className={`rounded-control px-2 py-2 transition-colors focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
               value === locale
                 ? "bg-accent text-ink"
                 : "text-ink-muted hover:text-ink"

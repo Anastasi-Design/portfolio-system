@@ -15,7 +15,7 @@ export default function Home() {
     >
       <Header />
 
-      <section className="flex flex-1 flex-col items-center gap-8 px-6 pb-16 sm:px-10 lg:flex-row lg:items-center lg:justify-between">
+      <section className="flex flex-1 flex-col items-center gap-8 px-6 pb-8 sm:px-8 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex max-w-xl flex-col items-start gap-8">
           <h1 className="font-display text-display">
             I design mobile app interfaces, from initial user flows to
