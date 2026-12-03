@@ -44,7 +44,7 @@ export default function Home() {
           </a>
         </div>
 
-        <div className="relative flex max-w-full flex-col items-center gap-4">
+        <div className="relative flex max-w-full flex-col items-center gap-4 lg:mt-8">
           <Image
             src={catIllustration}
             alt="Illustration of a sleeping cat curled up on a stack of books"
@@ -52,13 +52,13 @@ export default function Home() {
             priority
           />
 
-          <div className="ml-auto flex flex-col items-center gap-2 pr-4">
+          <div className="ml-auto flex items-baseline gap-2 pr-4">
             <Image
               src={arrow}
               alt=""
               className="h-auto max-w-full -scale-x-100"
             />
-            <p className="max-w-xs text-center font-mono text-caption">
+            <p className="max-w-xs text-left font-mono text-body">
               I also draw illustrations
             </p>
           </div>
