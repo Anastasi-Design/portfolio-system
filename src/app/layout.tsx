@@ -1,17 +1,6 @@
 import type { Metadata } from "next";
-import { Jersey_25, JetBrains_Mono } from "next/font/google";
+import { jersey25, jetBrainsMono } from "./fonts";
 import "./globals.css";
-
-const jersey25 = Jersey_25({
-  variable: "--font-jersey",
-  weight: "400",
-  subsets: ["latin"],
-});
-
-const jetBrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains",
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
   title: "Anastasi-Design — Product designer",

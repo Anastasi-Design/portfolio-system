@@ -1,0 +1,92 @@
+"use client";
+
+import { useEffect, useId, useState } from "react";
+import { Button } from "./Button";
+
+export interface NavigationItem {
+  label: string;
+  href: string;
+}
+
+export interface NavigationProps {
+  /** Пункти меню сайту. */
+  items: NavigationItem[];
+  /** `href` активного пункту (поточна сторінка). */
+  activeHref?: string;
+}
+
+const itemBaseClasses =
+  "rounded-control px-4 py-2 font-display text-body transition-colors hover:bg-surface hover:text-ink focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
+
+function itemClasses(isActive: boolean) {
+  return `${itemBaseClasses} ${isActive ? "text-ink underline decoration-2 underline-offset-4" : "text-ink-muted"}`;
+}
+
+/**
+ * Навігація сайту — пункти меню, згорнуті в кнопку на вузькому екрані.
+ *
+ * Токени: `font-display`, `text-body`, `rounded-control`, `ink`, `ink-muted`, `surface`, `line`.
+ *
+ * Використовуй для списку посилань на розділи сайту в шапці. Не використовуй
+ * для дій на сторінці (відправити форму тощо) — для цього є `Button`.
+ *
+ * ```tsx
+ * <Navigation
+ *   items={[
+ *     { label: "MY WORKS", href: "#works" },
+ *     { label: "ABOUT ME", href: "#about" },
+ *   ]}
+ *   activeHref="#works"
+ * />
+ * ```
+ */
+export function Navigation({ items, activeHref }: NavigationProps) {
+  const [open, setOpen] = useState(false);
+  const menuId = useId();
+
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open]);
+
+  return (
+    <nav aria-label="Основна навігація" className="relative">
+      <Button
+        variant="secondary"
+        className="md:hidden"
+        aria-expanded={open}
+        aria-controls={menuId}
+        onClick={() => setOpen((value) => !value)}
+      >
+        {open ? "Закрити" : "Меню"}
+      </Button>
+
+      <ul
+        id={menuId}
+        className={`${open ? "flex" : "hidden"} absolute top-full left-0 z-10 w-full flex-col gap-2 rounded-control border-2 border-line bg-surface p-4 md:static md:z-auto md:flex md:w-auto md:flex-row md:items-center md:gap-6 md:border-0 md:bg-transparent md:p-0`}
+      >
+        {items.map((item) => {
+          const isActive = item.href === activeHref;
+          return (
+            <li key={item.href}>
+              <a
+                href={item.href}
+                aria-current={isActive ? "page" : undefined}
+                className={itemClasses(isActive)}
+                onClick={() => setOpen(false)}
+              >
+                {item.label}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  );
+}

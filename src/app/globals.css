@@ -1,21 +1,55 @@
 @import "tailwindcss";
 
-:root {
-  --background: #fdfbf0;
-  --foreground: #161616;
-  --accent: #b792e2;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-accent: var(--accent);
+  /* кольори за роллю; стандартну палітру Tailwind скинуто */
+  --color-*: initial;
+  --color-canvas: #fdfbf0;
+  --color-surface: #fffef9;
+  --color-line: #d1cfc3;
+  --color-accent: #b792e2;
+  --color-ink: #000000;
+  --color-ink-muted: #6e6655;
+  --color-danger: #b3261e;
+
+  /* розміри тексту за роллю; стандартну шкалу Tailwind скинуто */
+  --text-*: initial;
+  --text-body: 30px;
+  --text-body--line-height: normal;
+  --text-body--letter-spacing: 0px;
+  --text-body--font-weight: 400;
+
+  --text-lead: 35px;
+  --text-lead--line-height: 38px;
+  --text-lead--letter-spacing: 0px;
+  --text-lead--font-weight: 400;
+
+  --text-caption: 40px;
+  --text-caption--line-height: normal;
+  --text-caption--letter-spacing: 0px;
+  --text-caption--font-weight: 400;
+
+  --text-display: 60px;
+  --text-display--line-height: 54px;
+  --text-display--letter-spacing: 0px;
+  --text-display--font-weight: 400;
+
+  /* радіуси за роллю; стандартну шкалу Tailwind скинуто. Кути в макеті прямі. */
+  --radius-*: initial;
+  --radius-control: 0px;
+  --radius-card: 0px;
+
+  /* пропорції картинок; стандартні пропорції Tailwind лишаються */
+  --aspect-illustration: 584 / 427;
+
+  /* лише для розмітки сторінок, не для компонентів */
+  --spacing-section: 109px;
+
   --font-display: var(--font-jersey);
   --font-mono: var(--font-jetbrains);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--color-canvas);
+  color: var(--color-ink);
   font-family: var(--font-jetbrains), ui-monospace, monospace;
 }
