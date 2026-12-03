@@ -29,7 +29,7 @@ export default function Header() {
         href={TELEGRAM_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className="!border-5"
+        className="!border-8 !border-accent"
       >
         CONTACT ME
       </Button>
