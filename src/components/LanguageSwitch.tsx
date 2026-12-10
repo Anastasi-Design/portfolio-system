@@ -41,7 +41,7 @@ export function LanguageSwitch({ value, onChange }: LanguageSwitchProps) {
             type="button"
             aria-pressed={value === locale}
             onClick={() => onChange(locale)}
-            className={`rounded-control px-2 py-2 transition-colors focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
+            className={`rounded-control px-2 py-2 transition-colors focus:not-focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
               value === locale
                 ? "bg-accent text-ink"
                 : "text-ink-muted hover:text-ink"

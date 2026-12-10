@@ -16,14 +16,36 @@ export interface NavigationProps {
 }
 
 const itemBaseClasses =
-  "rounded-control px-4 py-2 font-display text-body transition-colors hover:bg-surface hover:text-ink focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
+  "rounded-control px-4 py-2 font-display text-body transition-colors hover:bg-surface hover:text-ink focus:not-focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
 
 function itemClasses(isActive: boolean) {
   return `${itemBaseClasses} ${isActive ? "text-ink underline decoration-2 underline-offset-4" : "text-ink-muted"}`;
 }
 
+/** Бургер (три лінії); коли меню відкрите — хрестик. Колір — від тексту кнопки. */
+function MenuIcon({ open }: { open: boolean }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="24"
+      height="24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      aria-hidden="true"
+    >
+      {open ? (
+        <path d="M5 5l14 14M19 5L5 19" />
+      ) : (
+        <path d="M3 6h18M3 12h18M3 18h18" />
+      )}
+    </svg>
+  );
+}
+
 /**
- * Навігація сайту — пункти меню, згорнуті в кнопку на вузькому екрані.
+ * Навігація сайту — пункти меню в рядок від 1024 px (`lg:`), на вужчому екрані
+ * згорнуті в кнопку.
  *
  * Токени: `font-display`, `text-body`, `rounded-control`, `ink`, `ink-muted`, `surface`, `line`.
  *
@@ -59,17 +81,18 @@ export function Navigation({ items, activeHref }: NavigationProps) {
     <nav aria-label="Основна навігація" className="relative">
       <Button
         variant="secondary"
-        className="md:hidden"
+        className="!border-transparent hover:bg-surface focus-visible:!outline-none lg:hidden"
         aria-expanded={open}
         aria-controls={menuId}
+        aria-label={open ? "Закрити меню" : "Відкрити меню"}
         onClick={() => setOpen((value) => !value)}
       >
-        {open ? "Закрити" : "Меню"}
+        <MenuIcon open={open} />
       </Button>
 
       <ul
         id={menuId}
-        className={`${open ? "flex" : "hidden"} absolute top-full left-0 z-10 w-full flex-col gap-2 rounded-control border-2 border-line bg-surface p-4 md:static md:z-auto md:flex md:w-auto md:flex-row md:items-center md:gap-6 md:border-0 md:bg-transparent md:p-0`}
+        className={`${open ? "flex" : "hidden"} absolute top-full right-0 z-10 w-max flex-col gap-2 rounded-control border-2 border-line bg-surface p-4 lg:static lg:z-auto lg:flex lg:w-auto lg:flex-row lg:items-center lg:gap-6 lg:border-0 lg:bg-transparent lg:p-0`}
       >
         {items.map((item) => {
           const isActive = item.href === activeHref;

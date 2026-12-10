@@ -50,6 +50,7 @@ import { Meta, ColorPalette, ColorItem, Typeset } from '@storybook/addon-docs/bl
 
 <Typeset
   fontSizes={[
+    'var(--text-small)',
     'var(--text-body)',
     'var(--text-lead)',
     'var(--text-caption)',
@@ -84,3 +85,10 @@ import { Meta, ColorPalette, ColorItem, Typeset } from '@storybook/addon-docs/bl
   <div className="bg-accent p-6" />
   <div className="bg-accent p-8" />
 </div>
+
+## Розкладка сторінки
+
+Лише для розмітки сторінок, не для компонентів.
+
+- `--spacing-section` — 108 px, відстань між секціями (`gap-section`, `pt-section` тощо).
+- `--container-page` — 1383 px, ширина контенту сторінки (`max-w-page`).

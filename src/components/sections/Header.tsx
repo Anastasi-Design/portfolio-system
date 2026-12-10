@@ -1,12 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { Button } from "./Button";
-import { LanguageSwitch, type Locale } from "./LanguageSwitch";
-import { Navigation } from "./Navigation";
+import { Button } from "../Button";
+import { LanguageSwitch, type Locale } from "../LanguageSwitch";
+import { Navigation } from "../Navigation";
 
 const navItems = [
-  { label: "MY WORKS", href: "#works" },
   { label: "ABOUT ME", href: "#about" },
 ];
 
@@ -16,7 +15,7 @@ export default function Header() {
   const [locale, setLocale] = useState<Locale>("EN");
 
   return (
-    <header className="flex flex-wrap items-center gap-4 px-6 py-6 sm:px-8">
+    <header id="header" className="flex flex-wrap items-center gap-4 px-6 py-6 sm:px-8">
       <span className="font-display text-body">Anastasi-Design</span>
 
       <div className="ml-auto flex flex-wrap items-center gap-6">

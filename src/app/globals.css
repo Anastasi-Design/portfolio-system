@@ -13,6 +13,11 @@
 
   /* розміри тексту за роллю; стандартну шкалу Tailwind скинуто */
   --text-*: initial;
+  --text-small: 16px;
+  --text-small--line-height: 24px;
+  --text-small--letter-spacing: 0px;
+  --text-small--font-weight: 400;
+
   --text-body: 30px;
   --text-body--line-height: normal;
   --text-body--letter-spacing: 0px;
@@ -41,8 +46,9 @@
   /* пропорції картинок; стандартні пропорції Tailwind лишаються */
   --aspect-illustration: 584 / 427;
 
-  /* лише для розмітки сторінок, не для компонентів */
-  --spacing-section: 109px;
+  /* токени розкладки: лише для розмітки сторінок, не для компонентів */
+  --spacing-section: 108px; /* відстань між секціями */
+  --container-page: 1383px; /* ширина контенту сторінки, клас max-w-page */
 
   --font-display: var(--font-jersey);
   --font-mono: var(--font-jetbrains);

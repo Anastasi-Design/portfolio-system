@@ -79,7 +79,7 @@ export function Button(props: ButtonProps) {
   const descriptionId = useId();
 
   const base =
-    "inline-flex items-center justify-center font-display text-body rounded-control border-2 transition-opacity focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
+    "inline-flex items-center justify-center font-display text-body rounded-control border-2 transition-opacity focus:not-focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
 
   const variantClasses = disabled
     ? "border-ink-muted bg-surface text-ink-muted cursor-not-allowed"

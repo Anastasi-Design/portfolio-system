@@ -67,7 +67,7 @@ export function FormField({
         disabled={disabled}
         aria-invalid={error || undefined}
         aria-describedby={showError ? errorId : undefined}
-        className={`w-full rounded-control border-2 px-4 py-3 text-body placeholder:text-ink-muted transition-colors focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${stateClasses} ${className ?? ""}`}
+        className={`w-full rounded-control border-2 px-4 py-3 text-body placeholder:text-ink-muted transition-colors focus:not-focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${stateClasses} ${className ?? ""}`}
         {...props}
       />
       {showError ? (
