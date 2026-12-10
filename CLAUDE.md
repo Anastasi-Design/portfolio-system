@@ -52,7 +52,7 @@ UI/UX-портфоліо (Anastasi-Design): дизайнерка мобільн�
 # Відступи, радіуси й пропорції
 
 - Радіуси (`--radius-*`): `rounded-control` (кнопки, поля), `rounded-card` (картки) — обидва 0px, бо кути в макеті прямі. Стандартна шкала Tailwind скинута.
-- Пропорції (`--aspect-*`): `aspect-illustration` (584/427). Стандартні пропорції Tailwind не скинуті, ними теж можна користуватись. `aspect-cover` (обкладинка картки) поки не оголошено.
+- Пропорції (`--aspect-*`): `aspect-illustration` (584/427), `aspect-cover` (550/328, обкладинка картки кейсу). Стандартні пропорції Tailwind не скинуті, ними теж можна користуватись.
 - `--spacing-section` (108px, клас `gap-section`/`p-section` тощо) — лише для розмітки сторінок (відступ між великими секціями), не для компонентів.
 - `--container-page` (1383px, клас `max-w-page`) — ширина контенту сторінки. Як і `--spacing-section`, це токен розкладки: лише для розмітки сторінок (`src/app/`), не для компонентів.
 - Відступи в компонентах (`p`, `gap`, `px`, `py` тощо) — тільки кроки Tailwind 8/12/16/24/32px, тобто класи `p-2`, `p-3`, `p-4`, `p-6`, `p-8`. Інших чисел (наприклад `p-5`, `gap-1`, `px-10`) немає.
@@ -64,6 +64,7 @@ UI/UX-портфоліо (Anastasi-Design): дизайнерка мобільн�
 - **Button** (`Button.tsx`) — кнопка дії. Пропи: `variant` (`primary` — залита `accent`; `secondary` — межа `ink-muted`, без заливки), `size` (`md`/`lg`), `href` (якщо передано — рендериться `<a>` замість `<button>`, для переходу на іншу сторінку чи зовнішній ресурс), `disabled`/`disabledReason`. Стани: default, hover (`opacity-90` для `primary`, межа темніє до `ink` для `secondary`), focus (`outline-ink`), disabled (`aria-disabled` + пояснення під кнопкою, не атрибут `disabled`).
 - **FormField** (`FormField.tsx`) — текстове поле з підписом. Пропи: `label`, `error`/`errorMessage`, `disabled`. Стани: default, hover, focus, error (межа `danger`, текст помилки з іконкою), disabled.
 - **Navigation** (`Navigation.tsx`) — пункти меню в шапці. Пропи: `items` (`label`, `href`), `activeHref`. Пункти в рядок від 1024 px (`lg:`); на 375 і 768 згортається в кнопку-бургер без тексту й без контуру (`Button variant="secondary"` з прозорою межею, hover — фон `surface`, без контуру фокусу навіть з клавіатури — свідомий виняток із правила про стан focus; іконка з трьох ліній, відкрите меню — хрестик; `aria-label` «Відкрити меню»/«Закрити меню»). Стани: default (`ink-muted`), hover (`surface`/`ink`), focus (`outline-ink`), активний пункт (`ink` + підкреслення + `aria-current`).
+- **Card** (`Card.tsx`) — картка кейсу: обкладинка-посилання на сторінку кейсу (з них складається карусель «My works»). Пропи: `href`, `image` (імпорт із `src/assets/`), `alt` (називає кейс — це назва посилання), `disabled`/`disabledReason`, `sizes`, `className` (ширина задається розкладкою). Обкладинка обрізається під `aspect-cover`, рамка `border-3`. Стани: default (рамка `ink`), hover (рамка `accent`, обкладинка трохи збільшується), focus (`outline-ink`), disabled (`aria-disabled`, рамка `ink-muted`, приглушена обкладинка + пояснення під карткою).
 - **LanguageSwitch** (`LanguageSwitch.tsx`) — перемикач мови UA/EN. Пропи: `value` (`"UA" | "EN"`), `onChange`. Стани: активний варіант (`bg-accent`, `aria-pressed`), неактивний (`ink-muted`), hover, focus.
 
 # Правила

@@ -7,6 +7,7 @@ import { Navigation } from "../Navigation";
 
 const navItems = [
   { label: "ABOUT ME", href: "#about" },
+  { label: "MY WORKS", href: "#works" },
 ];
 
 const TELEGRAM_URL = "https://t.me/";

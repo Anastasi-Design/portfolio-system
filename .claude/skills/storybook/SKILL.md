@@ -22,7 +22,7 @@ Storybook показує токени й компоненти дизайн-си�
 - Межа поля форми й кнопки без заливки: `ink-muted` (контраст не менше 3:1), не `line`.
 - Радіуси: `rounded-control` (кнопки, поля), `rounded-card` (картки).
 - Розміри тексту: `text-body`, `text-lead`, `text-caption`, `text-display`. Висота рядка, трекінг і жирність задані парами в `@theme` (`--text-*--line-height`, `--text-*--letter-spacing`, `--text-*--font-weight`).
-- Пропорції картинок: `aspect-illustration` з `@theme`. `aspect-cover` (обкладинка картки) поки не оголошено — на макеті ще не було прикладу обкладинки, додати, коли з'явиться.
+- Пропорції картинок: `aspect-illustration` і `aspect-cover` (обкладинка картки кейсу) з `@theme`.
 - Шрифти: `font-display` (Jersey 25, лише `latin` — у шрифту немає субсету `cyrillic`), `font-mono` (JetBrains Mono, `latin` і `cyrillic`). Підключені через `next/font` в окремому файлі `src/app/fonts.ts`.
 - Токени розкладки: `--spacing-section` (відступ між великими секціями сторінки, класи `gap-section`, `p-section` тощо) — лише для розмітки сторінок, не для компонентів.
 - Відступи: тільки 8, 12, 16, 24, 32 px, тобто числа 2, 3, 4, 6, 8 у класах (`p-2`, `gap-4`).

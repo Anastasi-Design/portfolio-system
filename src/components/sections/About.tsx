@@ -24,7 +24,7 @@ export default function About() {
       <Image
         src={photo}
         alt="Me standing on a rocky seashore, looking out at the sea"
-        className="h-auto w-full max-w-xl border-3 border-line lg:w-5/12 lg:shrink-0"
+        className="h-auto w-full max-w-xl border-3 border-ink lg:w-5/12 lg:shrink-0"
         sizes="(min-width: 1024px) 42vw, (min-width: 768px) 576px, 100vw"
       />
     </section>
