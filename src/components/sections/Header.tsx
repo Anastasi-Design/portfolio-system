@@ -29,7 +29,8 @@ export default function Header() {
         href={TELEGRAM_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className="!border-8 !border-accent"
+        // рамка accent перебиває ховер secondary (межа темніє), тому ховер тут — заливка accent
+        className="!border-8 !border-accent hover:bg-accent"
       >
         CONTACT ME
       </Button>
