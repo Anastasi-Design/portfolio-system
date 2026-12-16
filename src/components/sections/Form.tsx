@@ -21,7 +21,7 @@ export default function Form() {
       aria-labelledby="form-title"
       className="flex flex-col items-center gap-8 text-center"
     >
-      <h2 id="form-title" className="relative z-10 mb-4 font-display text-display">
+      <h2 id="form-title" className="relative z-10 mb-8 font-display text-display">
         Let’s work together!
       </h2>
 
