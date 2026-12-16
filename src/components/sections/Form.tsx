@@ -26,15 +26,15 @@ export default function Form() {
       </h2>
 
       {/* до 1280 підпис під формою; від 1280 — праворуч від форми біля кнопки, як у макеті (на 1024 збоку немає місця) */}
-      <div className="flex w-full max-w-3xl flex-col items-center gap-8 xl:relative">
+      <div className="flex w-full max-w-2xl flex-col items-center gap-8 xl:relative">
         <div className="relative w-full">
           {/* колаж із паперу — лише декор позаду форми, від 768; на 375 форма без нього, щоб не тіснити поля.
             Від 1024 підкладки під формою немає: колаж більший, і поля лежать прямо на аркуші в клітинку, як у макеті */}
           <Image
             src={paper}
             alt=""
-            className="pointer-events-none absolute inset-0 hidden h-full w-full scale-150 object-contain md:block lg:scale-190"
-            sizes="(min-width: 1024px) 1264px, (min-width: 768px) 1152px, 0px"
+            className="pointer-events-none absolute inset-0 hidden h-full w-full scale-150 object-contain md:block lg:scale-200"
+            sizes="(min-width: 1024px) 1000px, (min-width: 768px) 1152px, 0px"
           />
 
           <form
@@ -43,6 +43,7 @@ export default function Form() {
           >
             <FormField
               label="Name"
+              size="sm"
               name="name"
               placeholder="Enter name"
               autoComplete="name"
@@ -50,6 +51,7 @@ export default function Form() {
             />
             <FormField
               label="E-Mail"
+              size="sm"
               name="email"
               type="email"
               placeholder="Enter E-Mail"
@@ -58,21 +60,21 @@ export default function Form() {
             />
             <TextareaField
               label="What’s your project about?"
+              size="sm"
               name="project"
               placeholder="Tell me a little about your project"
             />
             <Button
               type="submit"
               variant="primary"
-              size="lg"
-              className="w-full md:w-1/2"
+              className="w-full md:w-1/3 xl:w-1/4"
             >
               Send
             </Button>
           </form>
         </div>
 
-        <div className="relative flex items-start gap-2 xl:absolute xl:right-0 xl:bottom-0 xl:translate-x-1/3">
+        <div className="relative flex items-start gap-2 xl:absolute xl:right-0 xl:bottom-0 xl:translate-x-1/6">
           {/* від 1280 стрілка дзеркальна — вказує вгору-ліворуч, на форму. Текст по центру, але блок вужчий (max-w-60), а стрілка менша —
               так увесь рядок «2-3» лежить на аркуші колажу і стрілка не налазить на кнопку Send */}
           <Image

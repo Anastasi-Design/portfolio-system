@@ -16,6 +16,7 @@ const meta = {
 | Проп | Тип | За замовчуванням |
 | --- | --- | --- |
 | \`label\` | \`string\` | — (обов'язковий) |
+| \`size\` | \`"md" \| "sm"\` | \`"md"\` |
 | \`error\` | \`boolean\` | \`false\` |
 | \`errorMessage\` | \`string\` | — |
 | \`disabled\` | \`boolean\` | \`false\` |
@@ -23,6 +24,7 @@ const meta = {
 
 **Варіанти і стани**
 
+- Розмір: \`md\` — текст \`text-body\`, відступи \`px-4 py-3\`; \`sm\` — компактний: текст \`text-small\` (підпис, поле й помилка), відступи \`px-3 py-2\`. Для форм у кілька полів (наприклад, форма зв'язку на головній).
 - Підпис (\`label\`) завжди над полем.
 - default: межа \`ink-muted\` (контраст із \`surface\` ≈ 5,6:1, ≥ 3:1), фон \`surface\`.
 - hover: межа темніє до \`ink\`.
@@ -31,7 +33,7 @@ const meta = {
 - помилка: межа \`danger\` (контраст із \`surface\` ≈ 6,5:1), під полем — текст помилки кольором \`danger\` (контраст із \`canvas\` ≈ 6,3:1) з іконкою помилки поруч. Іконка й колір не єдина ознака: завжди є текст.
 - disabled: межа лишається \`ink-muted\` (не \`line\`), фон \`surface\`, текст \`ink-muted\`, курсор \`not-allowed\`.
 
-**Токени**: \`text-body\`, \`rounded-control\`, \`ink-muted\`, \`surface\`, \`ink\`, \`danger\`.
+**Токени**: \`text-body\` (\`md\`), \`text-small\` (\`sm\`), \`rounded-control\`, \`ink-muted\`, \`surface\`, \`ink\`, \`danger\`.
 
 **Коли використовувати**: короткий однорядковий ввід у формі (ім'я, email тощо). **Коли ні**: для багаторядкового тексту — для цього є \`TextareaField\`.
 
@@ -44,6 +46,7 @@ const meta = {
     },
   },
   argTypes: {
+    size: { control: "inline-radio", options: ["md", "sm"] },
     defaultValue: { control: "text" },
     error: { control: "boolean" },
     errorMessage: { control: "text" },
@@ -52,6 +55,7 @@ const meta = {
     placeholder: { table: { disable: true } },
   },
   args: {
+    size: "md",
     label: "Email",
     placeholder: "you@example.com",
     defaultValue: "",
