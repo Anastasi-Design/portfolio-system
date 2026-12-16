@@ -13,7 +13,8 @@ export interface FormFieldProps
   id?: string;
 }
 
-function ErrorIcon(props: SVGProps<SVGSVGElement>) {
+/** Іконка помилки поля; спільна для FormField і TextareaField. */
+export function ErrorIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" {...props}>
       <circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
@@ -29,8 +30,7 @@ function ErrorIcon(props: SVGProps<SVGSVGElement>) {
  * Токени: `text-body`, `rounded-control`, `ink-muted`, `surface`, `ink`, `danger`.
  *
  * Використовуй для короткого однорядкового вводу (ім'я, email тощо).
- * Не використовуй для багаторядкового тексту — для цього потрібен окремий
- * компонент textarea.
+ * Не використовуй для багаторядкового тексту — для цього є `TextareaField`.
  *
  * ```tsx
  * <FormField label="Email" placeholder="you@example.com" />

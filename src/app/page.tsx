@@ -3,6 +3,7 @@ import Hero from "@/components/sections/Hero";
 import Works from "@/components/sections/Works";
 import About from "@/components/sections/About";
 import Process from "@/components/sections/Process";
+import Form from "@/components/sections/Form";
 import bgGrid from "@/assets/hero/bg-grid.jpg";
 
 export default function Home() {
@@ -32,9 +33,17 @@ export default function Home() {
         </div>
       </div>
 
-      <div className="px-6 md:px-8">
+      <div className="border-b-8 border-accent px-6 pb-section md:px-8">
         <div className="mx-auto w-full max-w-page">
           <Process />
+        </div>
+      </div>
+
+      {/* overflow-x-clip: колаж за формою ширший за неї і на 768 виходив би за екран; по вертикалі не обрізаємо.
+          lg:pb-section — від 1024 колаж більший і звисає нижче форми; запас, щоб він не виходив за сітку на фоні */}
+      <div className="overflow-x-clip px-6 md:px-8 lg:pb-section">
+        <div className="mx-auto w-full max-w-page">
+          <Form />
         </div>
       </div>
     </div>
