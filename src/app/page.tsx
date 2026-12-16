@@ -4,15 +4,13 @@ import Works from "@/components/sections/Works";
 import About from "@/components/sections/About";
 import Process from "@/components/sections/Process";
 import Form from "@/components/sections/Form";
-import bgGrid from "@/assets/hero/bg-grid.jpg";
 
 export default function Home() {
   return (
-    // сітка на фоні — одна на всю сторінку, тому йде суцільно й між секціями.
+    // сітка на фоні — на body (src/app/layout.tsx).
     // overflow-clip: прозорий край збільшеного колажу у формі звисає нижче сітки й подовжував сторінку порожньою смугою
     <div
-      className="flex flex-col gap-section overflow-clip bg-repeat pb-8"
-      style={{ backgroundImage: `url(${bgGrid.src})` }}
+      className="flex flex-col gap-section overflow-clip pb-8"
     >
       {/* перший екран; лінія знизу (як рамка CONTACT ME у шапці) відділяє його від наступної секції */}
       <div className="flex min-h-screen flex-col border-b-8 border-accent">
