@@ -2,14 +2,13 @@ import Image from "next/image";
 import { Button } from "../Button";
 import arrow from "@/assets/hero/arrow.svg";
 import catIllustration from "@/assets/hero/cat-illustration.png";
-
-const TELEGRAM_URL = "https://t.me/";
+import { CONTACT_EMAIL, CONTACT_MAILTO } from "@/lib/contacts";
 
 export default function Hero() {
   return (
     <section
       id="hero"
-      className="flex flex-1 flex-col items-center gap-8 px-6 pb-8 sm:px-8 lg:flex-row lg:items-center lg:justify-between"
+      className="flex flex-1 flex-col items-center gap-8 px-6 pb-8 md:px-8 lg:flex-row lg:items-center lg:justify-between"
     >
       <div className="flex max-w-xl flex-col items-start gap-8">
         <h1 className="font-display text-display">
@@ -24,18 +23,16 @@ export default function Hero() {
         <Button
           variant="primary"
           size="lg"
-          href={TELEGRAM_URL}
-          target="_blank"
-          rel="noopener noreferrer"
+          href={CONTACT_MAILTO}
         >
           CONTACT ME
         </Button>
 
         <a
-          href="mailto:me@anastasi-design.gallery"
+          href={CONTACT_MAILTO}
           className="font-display text-body underline hover:text-accent"
         >
-          me@anastasi-design.gallery
+          {CONTACT_EMAIL}
         </a>
       </div>
 

@@ -1,23 +1,26 @@
 "use client";
 
 import Image from "next/image";
-import type { FormEvent } from "react";
+import { useActionState } from "react";
 import { Button } from "../Button";
 import { FormField } from "../FormField";
 import { TextareaField } from "../TextareaField";
 import paper from "@/assets/form/paper.png";
 import arrow from "@/assets/form/arrow.svg";
+import { sendContactForm, type ContactState } from "@/app/actions";
+
+const initialState: ContactState = { status: "idle" };
 
 export default function Form() {
-  // куди надсилати форму, ще не вирішено (відкрите питання в docs/homepage.md);
-  // поки браузер лише перевіряє обовʼязкові поля й формат email
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-  }
+  // лист надсилає серверна дія sendContactForm (src/app/actions.ts)
+  const [state, formAction, pending] = useActionState(
+    sendContactForm,
+    initialState,
+  );
 
   return (
     <section
-      id="Form"
+      id="contact"
       aria-labelledby="form-title"
       className="flex flex-col items-center gap-8 text-center"
     >
@@ -38,7 +41,11 @@ export default function Form() {
           />
 
           <form
-            onSubmit={handleSubmit}
+            action={formAction}
+            // поки заявка надсилається, повторне натискання не створює другу
+            onSubmit={(event) => {
+              if (pending) event.preventDefault();
+            }}
             className="relative flex flex-col items-center gap-6 bg-surface p-6 text-left md:p-8 lg:bg-transparent"
           >
             <FormField
@@ -47,6 +54,9 @@ export default function Form() {
               name="name"
               placeholder="Enter name"
               autoComplete="name"
+              defaultValue={state.values?.name}
+              error={Boolean(state.fieldErrors?.name)}
+              errorMessage={state.fieldErrors?.name}
               required
             />
             <FormField
@@ -56,6 +66,9 @@ export default function Form() {
               type="email"
               placeholder="Enter E-Mail"
               autoComplete="email"
+              defaultValue={state.values?.email}
+              error={Boolean(state.fieldErrors?.email)}
+              errorMessage={state.fieldErrors?.email}
               required
             />
             <TextareaField
@@ -63,14 +76,37 @@ export default function Form() {
               size="sm"
               name="project"
               placeholder="Tell me a little about your project"
+              defaultValue={state.values?.project}
             />
-            <Button
-              type="submit"
-              variant="primary"
-              className="w-full md:w-1/3 xl:w-1/4"
-            >
-              Send
-            </Button>
+            {/* пастка для ботів, людині не видно */}
+            <input
+              type="text"
+              name="extra"
+              className="hidden"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+            />
+            <div className="flex w-full flex-col items-center">
+              {/* результат відправлення — над кнопкою, бо від 1280 під нею лежить підпис «2-3 days»;
+                  блок є завжди, щоб скрінрідер озвучив зміну */}
+              <div role="status" className="w-full text-center font-mono text-small">
+                {!pending && state.status === "success" ? (
+                  <p className="pb-6">Thank you! Your message has been sent.</p>
+                ) : null}
+                {!pending && state.message ? (
+                  <p className="pb-6 text-danger">{state.message}</p>
+                ) : null}
+              </div>
+              <Button
+                type="submit"
+                variant="primary"
+                aria-busy={pending}
+                className="w-full md:w-1/3 xl:w-1/4"
+              >
+                {pending ? "Sending…" : "Send"}
+              </Button>
+            </div>
           </form>
         </div>
 

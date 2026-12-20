@@ -4,6 +4,7 @@ import Works from "@/components/sections/Works";
 import About from "@/components/sections/About";
 import Process from "@/components/sections/Process";
 import Form from "@/components/sections/Form";
+import Footer from "@/components/sections/Footer";
 
 export default function Home() {
   return (
@@ -39,10 +40,17 @@ export default function Home() {
       </div>
 
       {/* overflow-x-clip: колаж за формою ширший за неї і на 768 виходив би за екран; по вертикалі не обрізаємо.
-          lg:pb-section — від 1024 колаж більший і звисає нижче форми; запас, щоб він не виходив за сітку на фоні */}
-      <div className="overflow-x-clip px-6 md:px-8 lg:pb-section">
-        <div className="mx-auto w-full max-w-page">
+          pb-section — той самий відступ до лінії, що й в інших секціях; від 1024 це ще й запас для колажу, який звисає нижче форми */}
+      <div className="overflow-x-clip border-b-8 border-accent px-6 pb-section md:px-8">
+        {/* від 1280 підпис стоїть збоку, а не під формою, тому колажу треба ще місця, щоб не зайти на лінію */}
+        <div className="mx-auto w-full max-w-page xl:pb-section">
           <Form />
+        </div>
+      </div>
+
+      <div className="px-6 md:px-8">
+        <div className="mx-auto w-full max-w-page">
+          <Footer />
         </div>
       </div>
     </div>
