@@ -1,21 +1,18 @@
-import Header from "@/components/sections/Header";
 import Hero from "@/components/sections/Hero";
 import Works from "@/components/sections/Works";
 import About from "@/components/sections/About";
 import Process from "@/components/sections/Process";
 import Form from "@/components/sections/Form";
-import Footer from "@/components/sections/Footer";
 
 export default function Home() {
   return (
     // сітка на фоні — на body (src/app/layout.tsx).
     // overflow-clip: прозорий край збільшеного колажу у формі звисає нижче сітки й подовжував сторінку порожньою смугою
-    <div
-      className="flex flex-col gap-section overflow-clip pb-8"
-    >
-      {/* перший екран; лінія знизу (як рамка CONTACT ME у шапці) відділяє його від наступної секції */}
-      <div className="flex min-h-screen flex-col border-b-8 border-accent">
-        <Header />
+    // шапка й футер — у layout; відступ під футером (pb-8) теж там
+    <div className="flex flex-col gap-section overflow-clip">
+      {/* перший екран разом із шапкою з layout займає висоту екрана (min-h-first-screen);
+          лінія знизу (як рамка CONTACT ME у шапці) відділяє його від наступної секції */}
+      <div className="flex min-h-first-screen flex-col border-b-8 border-accent">
         <Hero />
       </div>
 
@@ -45,12 +42,6 @@ export default function Home() {
         {/* від 1280 підпис стоїть збоку, а не під формою, тому колажу треба ще місця, щоб не зайти на лінію */}
         <div className="mx-auto w-full max-w-page xl:pb-section">
           <Form />
-        </div>
-      </div>
-
-      <div className="px-6 md:px-8">
-        <div className="mx-auto w-full max-w-page">
-          <Footer />
         </div>
       </div>
     </div>

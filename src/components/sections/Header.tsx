@@ -7,8 +7,8 @@ import { Navigation } from "../Navigation";
 import { CONTACT_MAILTO } from "@/lib/contacts";
 
 const navItems = [
-  { label: "ABOUT ME", href: "#about" },
-  { label: "MY WORKS", href: "#works" },
+  { label: "ABOUT ME", href: "/#about" },
+  { label: "MY WORKS", href: "/#works" },
 ];
 
 export default function Header() {

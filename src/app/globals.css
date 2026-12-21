@@ -60,3 +60,9 @@ body {
   color: var(--color-ink);
   font-family: var(--font-jetbrains), ui-monospace, monospace;
 }
+
+/* перший екран сторінки: висота екрана мінус шапка з layout (лише для розмітки сторінок).
+   --header-height пише src/app/header-height.tsx; 118px — висота шапки від 768, поки скрипт не спрацював */
+@utility min-h-first-screen {
+  min-height: calc(100vh - var(--header-height, 118px));
+}
