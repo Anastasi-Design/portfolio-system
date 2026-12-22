@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import photo from "@/assets/about/photo.jpg";
 
 export default function About() {
@@ -13,12 +14,19 @@ export default function About() {
           About me
         </h2>
 
+        {/* коротка версія; повний текст — на сторінці /about */}
         <p className="font-mono text-small md:text-lead">
-          I’ve never held any actual projects before, however i had a lot of
-          practice on study-projects. I have experience of working in team and
-          solo. I’ve been studying design for nearly 4 years now and i have a
-          non-stopably growing portfolio.
+          I’ve been studying design for nearly 4 years and practising on study
+          projects, in a team and solo. I want the things I draw to be not just
+          pretty, but usable too.
         </p>
+
+        <Link
+          href="/about"
+          className="self-start rounded-control font-display text-body underline hover:text-accent focus:not-focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        >
+          More about me
+        </Link>
       </div>
 
       <Image

@@ -20,10 +20,11 @@ export default function Hero() {
           For startups and products about books and studying
         </p>
 
+        {/* веде до форми заявки на цій самій сторінці */}
         <Button
           variant="primary"
           size="lg"
-          href={CONTACT_MAILTO}
+          href="/#contact"
         >
           CONTACT ME
         </Button>
