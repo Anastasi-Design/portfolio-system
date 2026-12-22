@@ -89,4 +89,5 @@ UI/UX-портфоліо (Anastasi-Design): дизайнерка мобільн�
 - План сайту: [docs/plan-sajtu-portfolio.html](docs/plan-sajtu-portfolio.html)
 - Опис головної (секції, id, поведінка на 375/768/1024/1440): [docs/homepage.md](docs/homepage.md)
 - Спільне для всіх сторінок (шапка, футер, обгортка в layout): [docs/layout.md](docs/layout.md)
+- Опис сторінки «Про мене» (`/about`): [docs/about.md](docs/about.md)
 - Storybook (документація дизайн-системи): `npm run storybook` → http://localhost:6006. Сторінка токенів — `src/foundations/Tokens.mdx` (Foundations/Tokens).
