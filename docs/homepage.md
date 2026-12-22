@@ -44,7 +44,7 @@
 
 ## 5. Форма зв'язку — `contact`
 
-Файл: `Form.tsx`. Зміст: заголовок «Let's work together!», поля Name (обов'язкове), E-Mail (обов'язкове), «What's your project about?», кнопка «Send», підпис «I'll reply in 2-3 days!».
+Файл: `Form.tsx` (секція з `id` і заголовком), сама форма — компонент `ContactForm`, той самий, що на `/contact`. Зміст: заголовок «Let's work together!», поля Name (обов'язкове), E-Mail (обов'язкове), «What's your project about?», кнопка «Send», підпис «I'll reply in 2-3 days!».
 
 Заявка приходить листом на me@anastasi-design.gallery: її надсилає серверна дія `src/app/actions.ts` через Resend. Над кнопкою з'являється повідомлення про успіх або помилку; при помилці введений текст лишається в полях.
 

@@ -67,6 +67,7 @@ UI/UX-портфоліо (Anastasi-Design): дизайнерка мобільн�
 - **TextareaField** (`TextareaField.tsx`) — багаторядкове поле з підписом (опис проєкту, повідомлення); виглядає як FormField. Пропи: `label`, `size` (`md`/`sm`, як у FormField), `rows` (за замовчуванням 4), `error`/`errorMessage`, `disabled`. Стани: default, hover, focus, error, disabled — як у FormField.
 - **Navigation** (`Navigation.tsx`) — пункти меню в шапці. Пропи: `items` (`label`, `href`), `activeHref`. Пункти в рядок від 1024 px (`lg:`); на 375 і 768 згортається в кнопку-бургер без тексту й без контуру (`Button variant="secondary"` з прозорою межею, hover — фон `surface`, без контуру фокусу навіть з клавіатури — свідомий виняток із правила про стан focus; іконка з трьох ліній, відкрите меню — хрестик; `aria-label` «Відкрити меню»/«Закрити меню»). Стани: default (`ink-muted`), hover (`surface`/`ink`), focus (`outline-ink`), активний пункт (`ink` + підкреслення + `aria-current`).
 - **Card** (`Card.tsx`) — картка кейсу: обкладинка-посилання на сторінку кейсу (з них складається карусель «My works»). Пропи: `href`, `image` (імпорт із `src/assets/`), `alt` (називає кейс — це назва посилання), `disabled`/`disabledReason`, `sizes`, `className` (ширина задається розкладкою). Обкладинка обрізається під `aspect-cover`, рамка `border-3`. Стани: default (рамка `ink`), hover (рамка `accent`, обкладинка трохи збільшується), focus (`outline-ink`), disabled (`aria-disabled`, рамка `ink-muted`, приглушена обкладинка + пояснення під карткою).
+- **ContactForm** (`ContactForm.tsx`) — форма заявки (Name, E-Mail, опис проєкту, Send, колаж і підпис «I’ll reply in 2-3 days!»). Один компонент для головної (`#contact`) і `/contact`; секції, `id` і заголовка в ньому немає. Пропи: `action` (серверна дія `sendContactForm`). Стани: default, надсилання («Sending…», `aria-busy`), успіх, помилка відправлення (введене лишається), помилки полів.
 - **LanguageSwitch** (`LanguageSwitch.tsx`) — перемикач мови UA/EN. Пропи: `value` (`"UA" | "EN"`), `onChange`. Стани: активний варіант (`bg-accent`, `aria-pressed`), неактивний (`ink-muted`), hover, focus.
 
 # Правила
@@ -90,4 +91,5 @@ UI/UX-портфоліо (Anastasi-Design): дизайнерка мобільн�
 - Опис головної (секції, id, поведінка на 375/768/1024/1440): [docs/homepage.md](docs/homepage.md)
 - Спільне для всіх сторінок (шапка, футер, обгортка в layout): [docs/layout.md](docs/layout.md)
 - Опис сторінки «Про мене» (`/about`): [docs/about.md](docs/about.md)
+- Опис сторінки «Контакти» (`/contact`): [docs/contact.md](docs/contact.md)
 - Storybook (документація дизайн-системи): `npm run storybook` → http://localhost:6006. Сторінка токенів — `src/foundations/Tokens.mdx` (Foundations/Tokens).
