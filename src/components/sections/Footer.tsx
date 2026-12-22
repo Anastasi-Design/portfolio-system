@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import catPhone from "@/assets/footer/cat-phone.png";
 import { BEHANCE_URL, LINKEDIN_URL } from "@/lib/contacts";
 
@@ -31,6 +32,11 @@ function BehanceIcon() {
 const profiles = [
   { label: "LinkedIn", href: LINKEDIN_URL, Icon: LinkedInIcon },
   { label: "Behance", href: BEHANCE_URL, Icon: BehanceIcon },
+];
+
+const pages = [
+  { label: "About me", href: "/about" },
+  { label: "Contact me", href: "/contact" },
 ];
 
 export default function Footer() {
@@ -69,6 +75,22 @@ export default function Footer() {
             ))}
           </ul>
         </div>
+
+        {/* сторінки сайту; поле натискання кожного посилання — висота рядка text-body, понад 24 px */}
+        <nav aria-label="Сторінки сайту">
+          <ul className="flex flex-col gap-4 md:flex-row md:gap-8">
+            {pages.map(({ label, href }) => (
+              <li key={href}>
+                <Link
+                  href={href}
+                  className="rounded-control font-mono text-body underline hover:text-accent focus:not-focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                >
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
 
       <Image

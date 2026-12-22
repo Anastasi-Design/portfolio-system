@@ -6,6 +6,8 @@ import { Button } from "./Button";
 export interface NavigationItem {
   label: string;
   href: string;
+  /** Пункт лише в меню-бургері (до 1024 px): від 1024 його роль виконує окремий елемент шапки, наприклад кнопка. */
+  mobileOnly?: boolean;
 }
 
 export interface NavigationProps {
@@ -15,8 +17,9 @@ export interface NavigationProps {
   activeHref?: string;
 }
 
+// min-h-11 — поле натискання не менше 44 px заввишки за будь-якого шрифту
 const itemBaseClasses =
-  "rounded-control px-4 py-2 font-display text-body transition-colors hover:bg-surface hover:text-ink focus:not-focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
+  "flex min-h-11 items-center rounded-control px-4 py-2 font-display text-body transition-colors hover:bg-surface hover:text-ink focus:not-focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
 
 function itemClasses(isActive: boolean) {
   return `${itemBaseClasses} ${isActive ? "text-ink underline decoration-2 underline-offset-4" : "text-ink-muted"}`;
@@ -55,10 +58,11 @@ function MenuIcon({ open }: { open: boolean }) {
  * ```tsx
  * <Navigation
  *   items={[
- *     { label: "MY WORKS", href: "#works" },
- *     { label: "ABOUT ME", href: "#about" },
+ *     { label: "MY WORKS", href: "/#works" },
+ *     { label: "ABOUT ME", href: "/about" },
+ *     { label: "CONTACT ME", href: "/contact", mobileOnly: true },
  *   ]}
- *   activeHref="#works"
+ *   activeHref="/about"
  * />
  * ```
  */
@@ -97,7 +101,7 @@ export function Navigation({ items, activeHref }: NavigationProps) {
         {items.map((item) => {
           const isActive = item.href === activeHref;
           return (
-            <li key={item.href}>
+            <li key={item.href} className={item.mobileOnly ? "lg:hidden" : undefined}>
               <a
                 href={item.href}
                 aria-current={isActive ? "page" : undefined}

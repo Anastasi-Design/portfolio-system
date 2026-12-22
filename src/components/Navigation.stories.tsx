@@ -2,8 +2,9 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { Navigation } from "./Navigation";
 
 const items = [
-  { label: "MY WORKS", href: "#works" },
-  { label: "ABOUT ME", href: "#about" },
+  { label: "MY WORKS", href: "/#works" },
+  { label: "ABOUT ME", href: "/about" },
+  { label: "CONTACT ME", href: "/contact", mobileOnly: true },
 ];
 
 const meta = {
@@ -20,12 +21,13 @@ const meta = {
 
 | Проп | Тип | За замовчуванням |
 | --- | --- | --- |
-| \`items\` | \`{ label: string; href: string }[]\` | — (обов'язковий) |
+| \`items\` | \`{ label: string; href: string; mobileOnly?: boolean }[]\` | — (обов'язковий) |
 | \`activeHref\` | \`string\` | — |
 
 **Варіанти і стани**
 
-- default: пункт меню — \`ink-muted\`.
+- default: пункт меню — \`ink-muted\`. Поле натискання пункту — не менше 44 px заввишки (\`min-h-11\`), бургера — 76×52 px.
+- \`mobileOnly\`: пункт є лише в меню-бургері (до 1024 px), у рядку від 1024 його немає — там цю роль виконує окремий елемент шапки (на сайті — кнопка «CONTACT ME»).
 - hover: текст темнішає до \`ink\`, з'являється фон \`surface\`.
 - focus: чіткий контур \`outline-ink\` з відступом, видимий лише з клавіатури (контраст ≥ 3:1).
 - активний пункт (\`activeHref\`): колір \`ink\` і підкреслення — позначка не лише кольором, ще й \`aria-current="page"\` для читачів екрана.
@@ -38,10 +40,11 @@ const meta = {
 \`\`\`tsx
 <Navigation
   items={[
-    { label: "MY WORKS", href: "#works" },
-    { label: "ABOUT ME", href: "#about" },
+    { label: "MY WORKS", href: "/#works" },
+    { label: "ABOUT ME", href: "/about" },
+    { label: "CONTACT ME", href: "/contact", mobileOnly: true },
   ]}
-  activeHref="#works"
+  activeHref="/about"
 />
 \`\`\`
 
@@ -59,7 +62,7 @@ const meta = {
   },
   args: {
     items,
-    activeHref: "#works",
+    activeHref: "/about",
   },
 } satisfies Meta<typeof Navigation>;
 
