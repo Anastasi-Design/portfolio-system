@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import { draftMode } from "next/headers";
 import { notFound } from "next/navigation";
 import CaseStudy from "@/components/sections/CaseStudy";
+import OtherWorks from "@/components/sections/OtherWorks";
 import CaseText, { CaseTextBody } from "@/components/sections/CaseText";
 import { pageMetadata } from "@/lib/metadata";
 import { getPreviewWork } from "@/lib/preview";
-import { getAllWorkSlugs, getPublishedWork } from "@/lib/works";
+import { getAllWorkSlugs, getPublishedWork, getPublishedWorks } from "@/lib/works";
 
 /**
  * Тут і чернетки: їхня адреса збирається наперед як «не знайдено» і віддає справжній код 404.
@@ -35,11 +36,12 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
   const preview = isEnabled ? await getPreviewWork(slug) : undefined;
   const work = isEnabled ? preview?.work : await getPublishedWork(slug);
   if (!work) notFound();
+  const otherWorks = (await getPublishedWorks()).filter((other) => other.slug !== slug);
 
   return (
     // шапка й футер — у layout. Лінія accent під секцією відділяє її від футера, як на головній
     <div className="border-b-8 border-accent px-6 pt-8 pb-section md:px-8">
-      <div className="mx-auto w-full max-w-page">
+      <div className="mx-auto flex w-full max-w-page flex-col gap-section">
         <CaseStudy work={work}>
           {preview ? (
             <CaseTextBody content={preview.content} loadImage={preview.loadImage} />
@@ -47,6 +49,7 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
             <CaseText slug={slug} />
           )}
         </CaseStudy>
+        <OtherWorks works={otherWorks} />
       </div>
     </div>
   );

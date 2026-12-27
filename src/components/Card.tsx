@@ -32,7 +32,7 @@ export interface CardProps {
  * Ширину задає батьківська розкладка через `className`; висота йде від `aspect-cover`.
  *
  * ```tsx
- * import cover from "@/assets/works/lingo-meter.png";
+ * import cover from "@/assets/works/lingo-app/cover.webp";
  * <Card href="/cases/lingo-meter" image={cover} alt="Lingo Meter — learning languages app" />
  * ```
  */

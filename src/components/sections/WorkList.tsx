@@ -24,6 +24,9 @@ export default function WorkList({ works }: { works: Work[] }) {
               sizes="(min-width: 1024px) 50vw, (min-width: 768px) 576px, 100vw"
             />
             <h2 className="font-display text-lead">{work.title}</h2>
+            <p className="font-mono text-small text-ink-muted">
+              {work.role} · {work.year}
+            </p>
             <p className="font-mono text-small">{work.summary}</p>
             <p className="font-mono text-small text-ink-muted">
               {work.tags.join(" · ")}

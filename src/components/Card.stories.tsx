@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { Card } from "./Card";
-import lingoMeter from "@/assets/works/lingo-meter.png";
+import lingoMeter from "@/assets/works/lingo-app/cover.webp";
 
 const meta = {
   title: "Components/Card",
@@ -36,7 +36,7 @@ const meta = {
 **Коли використовувати**: щоб показати кейс обкладинкою і повести на його сторінку. Текст кейсу (назва, підпис) — частина обкладинки, тому \`alt\` має його називати: це назва посилання для скрінрідера. Не використовуй для дії на поточному екрані — для цього \`Button\`. Ширину картці задає розкладка через \`className\` (наприклад, \`w-full lg:w-2/5\`), висота — від \`aspect-cover\`.
 
 \`\`\`tsx
-import cover from "@/assets/works/lingo-meter.png";
+import cover from "@/assets/works/lingo-app/cover.webp";
 
 <Card
   href="/cases/lingo-meter"
