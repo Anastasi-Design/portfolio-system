@@ -4,10 +4,11 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
-  trailingSlash: true,
-  // Keystatic не розуміє адрес зі слешем у кінці, тому локально Next.js його не дописує.
-  // На живому сайті все як було: /about → /about/, /storybook → /storybook/
-  skipTrailingSlashRedirect: process.env.NODE_ENV === "development",
+  // Адреси без слеша в кінці: Keystatic інших не розуміє. /about/ сам переходить на /about.
+  // Storybook — статичні файли з відносними шляхами, тому відкриваємо саме index.html
+  redirects: async () => [
+    { source: "/storybook", destination: "/storybook/index.html", permanent: false },
+  ],
   // щоб адмінка відкривалась і за адресою http://127.0.0.1:3000/keystatic
   allowedDevOrigins: ["127.0.0.1"],
   // тексти кейсів читаються з диска: Vercel має покласти ці файли поруч із сервером

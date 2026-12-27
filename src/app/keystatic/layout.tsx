@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   robots: { index: false },
 };
 
-/** Локальна адмінка на весь екран. Працює лише з `npm run dev`. */
+/** Адмінка на весь екран, без шапки й футера. Коли вона доступна — showAdminUI у keystatic.config.ts. */
 export default function KeystaticLayout({ children }: { children: ReactNode }) {
   if (!showAdminUI) notFound();
   return (

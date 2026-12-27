@@ -1,7 +1,17 @@
 import { collection, config, fields } from "@keystatic/core";
 
-/** Адмінка — лише для локальної роботи: на живому сайті /keystatic і її API віддають 404. */
-export const showAdminUI = process.env.NODE_ENV === "development";
+/**
+ * Локально адмінка є завжди (без ключів вона пропонує створити GitHub App).
+ * На живому сайті — лише коли у Vercel додані ключі GitHub App; без них /keystatic віддає 404, а збірка не падає.
+ * Перевіряти тільки на сервері: у браузері цих змінних немає.
+ */
+export const showAdminUI =
+  process.env.NODE_ENV === "development" ||
+  Boolean(
+    process.env.KEYSTATIC_GITHUB_CLIENT_ID &&
+      process.env.KEYSTATIC_GITHUB_CLIENT_SECRET &&
+      process.env.KEYSTATIC_SECRET,
+  );
 
 const required = { isRequired: true } as const;
 const requiredText = { length: { min: 1 } };
@@ -10,7 +20,8 @@ const requiredText = { length: { min: 1 } };
 const worksImages = "src/assets/works";
 
 export default config({
-  storage: { kind: "local" },
+  // «Зберегти» в адмінці — це коміт у репозиторій, і локально, і на живому сайті
+  storage: { kind: "github", repo: "Anastasi-Design/portfolio-system" },
   locale: "uk-UA",
   ui: { brand: { name: "Anastasi-Design" } },
   collections: {

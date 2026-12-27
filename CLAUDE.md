@@ -8,7 +8,7 @@ UI/UX-портфоліо (Anastasi-Design): дизайнерка мобільн�
 - TypeScript
 - Tailwind CSS v4 (токени оголошені в `@theme`, стандартні шкали кольорів/тексту/радіусів скинуті)
 - Storybook — документація дизайн-системи окремо від сайту
-- Keystatic — локальна адмінка кейсів (`npm run dev` → http://localhost:3000/keystatic)
+- Keystatic — адмінка кейсів у GitHub-режимі (`/keystatic`, локально й на живому сайті): «Зберегти» створює коміт у репозиторії, тому перед роботою роби `git pull`
 - Деплой на Vercel
 
 # Робота з Git
@@ -96,5 +96,5 @@ UI/UX-портфоліо (Anastasi-Design): дизайнерка мобільн�
 - Опис сторінки «Про мене» (`/about`): [docs/about.md](docs/about.md)
 - Опис сторінки «Контакти» (`/contact`): [docs/contact.md](docs/contact.md)
 - Опис сторінок робіт (`/work`, `/work/<slug>`), чернетки: [docs/work.md](docs/work.md)
-- Адмінка кейсів Keystatic (`/keystatic`, лише локально): [docs/keystatic.md](docs/keystatic.md)
+- Адмінка кейсів Keystatic (`/keystatic`, вхід через GitHub, ключі): [docs/keystatic.md](docs/keystatic.md)
 - Storybook (документація дизайн-системи): `npm run storybook` → http://localhost:6006. Сторінка токенів — `src/foundations/Tokens.mdx` (Foundations/Tokens).

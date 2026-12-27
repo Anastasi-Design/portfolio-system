@@ -1,14 +1,36 @@
 # Адмінка кейсів — `/keystatic`
 
-Keystatic дає змогу редагувати кейси у формі, без коду. Працює лише локально: `npm run dev`, далі http://localhost:3000/keystatic. На живому сайті `/keystatic` і `/api/keystatic` віддають 404.
+Keystatic дає змогу редагувати кейси у формі, без коду. Працює в GitHub-режимі: вхід через GitHub, а «Зберегти» — це коміт у репозиторій `Anastasi-Design/portfolio-system`.
+
+- Живий сайт: https://portfolio-system-taupe.vercel.app/keystatic або https://anastasi-design.gallery/keystatic. Працює, коли у Vercel додані ключі (нижче); без них — 404.
+- Локально: `npm run dev`, далі http://127.0.0.1:3000/keystatic. Зберігає теж у GitHub, а не в теку проєкту.
 
 Адмінка відкривається на весь екран, без шапки й футера сайту.
 
 ## Як змінити кейс
 
 1. Відкрити колекцію Work і вибрати кейс (або «Додати»).
-2. Змінити поля й натиснути «Зберегти». Зміна одразу записується у файли проєкту.
-3. На живий сайт зміна потрапляє після коміту й пушу.
+2. Змінити поля й натиснути «Зберегти». Зміна одразу стає комітом у вибраній гілці.
+3. Коміт у `main` публікує сайт: Vercel збирає його сам, за хвилину-дві зміна на сайті.
+4. Перед роботою з кодом забрати ці коміти на комп'ютер: `git pull`.
+
+## GitHub App і ключі
+
+GitHub App дозволяє адмінці входити через GitHub і писати в репозиторій. Створюється лише з локальної адмінки, встановлюється лише на репозиторій портфоліо (Only select repositories).
+
+Адреси повернення (Callback URL) в налаштуваннях App, крім локальних:
+
+- `https://portfolio-system-taupe.vercel.app/api/keystatic/github/oauth/callback`
+- `https://anastasi-design.gallery/api/keystatic/github/oauth/callback`
+
+Ключі Keystatic записує у файл `.env` (у git він не потрапляє). Ті самі чотири змінні мають бути у Vercel:
+
+- `KEYSTATIC_GITHUB_CLIENT_ID`
+- `KEYSTATIC_GITHUB_CLIENT_SECRET`
+- `KEYSTATIC_SECRET`
+- `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG`
+
+Після додавання чи зміни змінних потрібен новий деплой.
 
 ## Колекція Work
 
@@ -33,7 +55,7 @@ Keystatic не перевіряє, чи повторюється «Порядо�
 
 ## Файли
 
-- `keystatic.config.ts` — поля колекції й умова «лише локально» (`showAdminUI`)
+- `keystatic.config.ts` — поля колекції й GitHub-режим і умова, коли адмінка доступна (`showAdminUI`)
 - `src/app/keystatic/` — сторінка адмінки
-- `src/app/api/keystatic/[...params]/route.ts` — читає й записує файли
-- `next.config.ts` — локально Next.js не дописує `/` у кінець адреси, бо Keystatic таких адрес не розуміє
+- `src/app/api/keystatic/[...params]/route.ts` — вхід через GitHub
+- `next.config.ts` — адреси без `/` у кінці, бо Keystatic інших не розуміє
