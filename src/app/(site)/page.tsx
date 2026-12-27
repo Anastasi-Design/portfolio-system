@@ -6,7 +6,7 @@ import Form from "@/components/sections/Form";
 
 export default function Home() {
   return (
-    // сітка на фоні — на body (src/app/layout.tsx).
+    // сітка на фоні — у (site)/layout.tsx.
     // overflow-clip: прозорий край збільшеного колажу у формі звисає нижче сітки й подовжував сторінку порожньою смугою
     // шапка й футер — у layout; відступ під футером (pb-8) теж там
     <div className="flex flex-col gap-section overflow-clip">

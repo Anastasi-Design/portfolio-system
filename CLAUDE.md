@@ -8,6 +8,7 @@ UI/UX-портфоліо (Anastasi-Design): дизайнерка мобільн�
 - TypeScript
 - Tailwind CSS v4 (токени оголошені в `@theme`, стандартні шкали кольорів/тексту/радіусів скинуті)
 - Storybook — документація дизайн-системи окремо від сайту
+- Keystatic — локальна адмінка кейсів (`npm run dev` → http://localhost:3000/keystatic)
 - Деплой на Vercel
 
 # Робота з Git
@@ -83,7 +84,8 @@ UI/UX-портфоліо (Anastasi-Design): дизайнерка мобільн�
 - Змінив пропси, варіанти чи стани компонента — онови його історію (`.stories.tsx`) і docs у тому самому кроці.
 - Ширини екрана в класах Tailwind: 375 — без префікса, 768 — `md:`, 1024 — `lg:`, 1440 — `xl:` (діє від 1280). `sm:` і `2xl:` не використовувати.
 - Секції сторінок лежать у `src/components/sections/` (один файл — одна секція). Це не компоненти дизайн-системи: історій і docs у Storybook вони не потребують.
-- Шапка і футер — лише в `src/app/layout.tsx`, сторінки їх не повторюють.
+- Шапка і футер — лише в `src/app/(site)/layout.tsx`, сторінки їх не повторюють. Нові сторінки сайту створюй у `src/app/(site)/`; поза нею — тільки адмінка `/keystatic`.
+- Контент кейсів — у колекції Work: `src/content/work/<slug>.mdoc`, картинки в `src/assets/works/<slug>/`. Поля описані в `keystatic.config.ts`.
 
 # Посилання
 
@@ -92,4 +94,5 @@ UI/UX-портфоліо (Anastasi-Design): дизайнерка мобільн�
 - Спільне для всіх сторінок (шапка, футер, обгортка в layout): [docs/layout.md](docs/layout.md)
 - Опис сторінки «Про мене» (`/about`): [docs/about.md](docs/about.md)
 - Опис сторінки «Контакти» (`/contact`): [docs/contact.md](docs/contact.md)
+- Адмінка кейсів Keystatic (`/keystatic`, лише локально): [docs/keystatic.md](docs/keystatic.md)
 - Storybook (документація дизайн-системи): `npm run storybook` → http://localhost:6006. Сторінка токенів — `src/foundations/Tokens.mdx` (Foundations/Tokens).

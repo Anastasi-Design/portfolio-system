@@ -1,6 +1,6 @@
 # Опис головної сторінки
 
-Опис відповідає сайту [anastasi-design.gallery](https://anastasi-design.gallery). Секції йдуть у тому самому порядку, що й у `src/app/page.tsx`; один файл у `src/components/sections/` — одна секція. Для кожної: номер, назва, id, зміст і поведінка на 375, 768, 1024 і 1440 px.
+Опис відповідає сайту [anastasi-design.gallery](https://anastasi-design.gallery). Секції йдуть у тому самому порядку, що й у `src/app/(site)/page.tsx`; один файл у `src/components/sections/` — одна секція. Для кожної: номер, назва, id, зміст і поведінка на 375, 768, 1024 і 1440 px.
 
 Навігація (шапка) і футер спільні для всіх сторінок і описані в [docs/layout.md](layout.md).
 
