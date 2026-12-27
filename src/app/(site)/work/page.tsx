@@ -1,0 +1,22 @@
+import type { Metadata } from "next";
+import WorkList from "@/components/sections/WorkList";
+import { getPublishedWorks } from "@/lib/works";
+
+export const metadata: Metadata = {
+  title: "My works — Anastasi-Design",
+  description:
+    "UI/UX case studies by Anastasiia: mobile apps and websites, from the first research to final screens.",
+};
+
+export default async function WorkPage() {
+  const works = await getPublishedWorks();
+
+  return (
+    // шапка й футер — у layout. Лінія accent під секцією відділяє її від футера, як на головній
+    <div className="border-b-8 border-accent px-6 pt-8 pb-section md:px-8">
+      <div className="mx-auto w-full max-w-page">
+        <WorkList works={works} />
+      </div>
+    </div>
+  );
+}
