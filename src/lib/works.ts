@@ -1,4 +1,4 @@
-import { createReader } from "@keystatic/core/reader";
+import { createReader, type Entry } from "@keystatic/core/reader";
 import type { StaticImageData } from "next/image";
 import { cacheLife } from "next/cache";
 import config from "../../keystatic.config";
@@ -27,6 +27,27 @@ export async function importWorkImage(slug: string, file: string): Promise<Stati
   return imported.default;
 }
 
+/** Поля з адмінки → дані для сторінок. `loadImage` дістає картинку кейсу за назвою файлу. */
+export async function toWork(
+  slug: string,
+  entry: Omit<Entry<(typeof config)["collections"]["work"]>, "content">,
+  loadImage: (file: string) => Promise<StaticImageData>,
+): Promise<Work> {
+  return {
+    slug,
+    href: `/work/${slug}`,
+    title: entry.title,
+    role: entry.role,
+    year: entry.year,
+    order: entry.order,
+    tags: [...entry.tags],
+    summary: entry.summary,
+    cover: await loadImage(entry.cover),
+    coverAlt: entry.coverAlt,
+    ogImage: entry.ogImage ? await loadImage(entry.ogImage) : null,
+  };
+}
+
 /** Адреси всіх кейсів разом із чернетками. */
 export async function getAllWorkSlugs(): Promise<string[]> {
   "use cache";
@@ -42,19 +63,7 @@ export async function getPublishedWorks(): Promise<Work[]> {
   const works = await Promise.all(
     entries
       .filter(({ entry }) => !entry.draft)
-      .map(async ({ slug, entry }) => ({
-        slug,
-        href: `/work/${slug}`,
-        title: entry.title,
-        role: entry.role,
-        year: entry.year,
-        order: entry.order,
-        tags: [...entry.tags],
-        summary: entry.summary,
-        cover: await importWorkImage(slug, entry.cover),
-        coverAlt: entry.coverAlt,
-        ogImage: entry.ogImage ? await importWorkImage(slug, entry.ogImage) : null,
-      })),
+      .map(({ slug, entry }) => toWork(slug, entry, (file) => importWorkImage(slug, file))),
   );
   return works.sort((a, b) => a.order - b.order);
 }

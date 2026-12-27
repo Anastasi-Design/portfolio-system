@@ -1,9 +1,10 @@
 import Image from "next/image";
+import type { ReactNode } from "react";
 import type { Work } from "@/lib/works";
 import { Button } from "../Button";
-import CaseText from "./CaseText";
 
-export default function CaseStudy({ work }: { work: Work }) {
+/** `children` — текст кейсу. */
+export default function CaseStudy({ work, children }: { work: Work; children: ReactNode }) {
   const facts = [
     { label: "Role", value: work.role },
     { label: "Year", value: work.year },
@@ -39,7 +40,7 @@ export default function CaseStudy({ work }: { work: Work }) {
         />
       </div>
 
-      <CaseText slug={work.slug} />
+      {children}
 
       <div className="flex flex-col items-start gap-6 md:flex-row">
         <Button variant="primary" href="/contact">

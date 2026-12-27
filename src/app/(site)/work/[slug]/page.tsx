@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
+import { draftMode } from "next/headers";
 import { notFound } from "next/navigation";
 import CaseStudy from "@/components/sections/CaseStudy";
+import CaseText, { CaseTextBody } from "@/components/sections/CaseText";
 import { pageMetadata } from "@/lib/metadata";
+import { getPreviewWork } from "@/lib/preview";
 import { getAllWorkSlugs, getPublishedWork } from "@/lib/works";
 
 /**
@@ -12,7 +15,10 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {
-  const work = await getPublishedWork((await params).slug);
+  const { slug } = await params;
+  const work = (await draftMode()).isEnabled
+    ? (await getPreviewWork(slug))?.work
+    : await getPublishedWork(slug);
   if (!work) return { title: "Page not found — Anastasi-Design" };
   return pageMetadata({
     title: `${work.title} — Anastasi-Design`,
@@ -23,14 +29,24 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
 }
 
 export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
-  const work = await getPublishedWork((await params).slug);
+  const { slug } = await params;
+  // у превʼю — і чернетки, свіжі з GitHub; для всіх інших — лише опубліковане
+  const { isEnabled } = await draftMode();
+  const preview = isEnabled ? await getPreviewWork(slug) : undefined;
+  const work = isEnabled ? preview?.work : await getPublishedWork(slug);
   if (!work) notFound();
 
   return (
     // шапка й футер — у layout. Лінія accent під секцією відділяє її від футера, як на головній
     <div className="border-b-8 border-accent px-6 pt-8 pb-section md:px-8">
       <div className="mx-auto w-full max-w-page">
-        <CaseStudy work={work} />
+        <CaseStudy work={work}>
+          {preview ? (
+            <CaseTextBody content={preview.content} loadImage={preview.loadImage} />
+          ) : (
+            <CaseText slug={slug} />
+          )}
+        </CaseStudy>
       </div>
     </div>
   );

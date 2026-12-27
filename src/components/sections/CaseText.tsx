@@ -1,5 +1,5 @@
 import Markdoc, { type Config, type Node, Tag } from "@markdoc/markdoc";
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import { cacheLife } from "next/cache";
 import React, { type ReactNode } from "react";
 import { getWorkContent, importWorkImage } from "@/lib/works";
@@ -47,23 +47,19 @@ const config: Config = {
   },
 };
 
-async function importImages(slug: string, content: Node) {
+interface CaseTextBodyProps {
+  content: Node;
+  loadImage: (file: string) => Promise<StaticImageData>;
+}
+
+/** Текст кейсу, який уже прочитали. Напряму — лише для превʼю, сторінки беруть CaseText. */
+export async function CaseTextBody({ content, loadImage }: CaseTextBodyProps) {
   const files = [...content.walk()]
     .filter((node) => node.type === "image")
     .map((node) => String(node.attributes.src));
-  return new Map(
-    await Promise.all(
-      files.map(async (file) => [file, await importWorkImage(slug, file)] as const),
-    ),
+  const images = new Map(
+    await Promise.all(files.map(async (file) => [file, await loadImage(file)] as const)),
   );
-}
-
-/** Текст кейсу з адмінки (поле «Текст кейсу»). */
-export default async function CaseText({ slug }: { slug: string }) {
-  "use cache";
-  cacheLife("max");
-  const content = await getWorkContent(slug);
-  const images = await importImages(slug, content);
 
   const Picture = ({ src, alt }: { src: string; alt: string }) => {
     const image = images.get(src);
@@ -84,4 +80,12 @@ export default async function CaseText({ slug }: { slug: string }) {
       })}
     </div>
   );
+}
+
+/** Текст опублікованого кейсу з адмінки (поле «Текст кейсу»). */
+export default async function CaseText({ slug }: { slug: string }) {
+  "use cache";
+  cacheLife("max");
+  const content = await getWorkContent(slug);
+  return CaseTextBody({ content, loadImage: (file) => importWorkImage(slug, file) });
 }

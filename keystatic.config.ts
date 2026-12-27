@@ -13,6 +13,9 @@ export const showAdminUI =
       process.env.KEYSTATIC_SECRET,
   );
 
+/** Репозиторій, у який пише адмінка. */
+export const githubRepo = "Anastasi-Design/portfolio-system";
+
 const required = { isRequired: true } as const;
 const requiredText = { length: { min: 1 } };
 
@@ -21,7 +24,7 @@ const worksImages = "src/assets/works";
 
 export default config({
   // «Зберегти» в адмінці — це коміт у репозиторій, і локально, і на живому сайті
-  storage: { kind: "github", repo: "Anastasi-Design/portfolio-system" },
+  storage: { kind: "github", repo: githubRepo },
   locale: "uk-UA",
   ui: { brand: { name: "Anastasi-Design" } },
   collections: {
@@ -29,6 +32,7 @@ export default config({
       label: "Work",
       path: "src/content/work/*",
       slugField: "title",
+      previewUrl: "/preview/start?branch={branch}&to=/work/{slug}",
       format: { contentField: "content" },
       entryLayout: "content",
       columns: ["title", "order", "year"],

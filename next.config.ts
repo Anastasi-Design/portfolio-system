@@ -15,6 +15,12 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/*": ["src/content/work/**/*"],
   },
+  // у превʼю картинки кейсів приходять прямо з репозиторію
+  images: {
+    remotePatterns: [
+      new URL("https://raw.githubusercontent.com/Anastasi-Design/portfolio-system/**"),
+    ],
+  },
   turbopack: {
     rules: {
       "*.css": {
