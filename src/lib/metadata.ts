@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { StaticImageData } from "next/image";
+import defaultImage from "@/assets/og/default.jpg";
 
 export const SITE_URL = "https://anastasi-design.gallery";
 export const SITE_NAME = "Anastasi-Design";
@@ -10,12 +11,13 @@ interface PageMetadata {
   description: string;
   /** Адреса сторінки від кореня сайту, наприклад `/about`. */
   path: string;
-  /** Картинка для шерингу, 1200×630. */
+  /** Картинка для шерингу, 1200×630 (JPG або PNG). Якщо не передано — спільна для сайту. */
   image?: StaticImageData | null;
 }
 
 /** Метадані сторінки: заголовок вкладки, опис і те, що видно, коли ділишся посиланням. */
-export function pageMetadata({ title, description, path, image }: PageMetadata): Metadata {
+export function pageMetadata({ title, description, path, image: ownImage }: PageMetadata): Metadata {
+  const image = ownImage ?? defaultImage;
   return {
     title,
     description,
@@ -26,10 +28,8 @@ export function pageMetadata({ title, description, path, image }: PageMetadata):
       siteName: SITE_NAME,
       locale: "en_US",
       type: "website",
-      ...(image && {
-        images: [{ url: image.src, width: image.width, height: image.height, alt: title }],
-      }),
+      images: [{ url: image.src, width: image.width, height: image.height, alt: title }],
     },
-    twitter: { card: image ? "summary_large_image" : "summary", title, description },
+    twitter: { card: "summary_large_image", title, description },
   };
 }
