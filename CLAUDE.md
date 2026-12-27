@@ -85,7 +85,8 @@ UI/UX-портфоліо (Anastasi-Design): дизайнерка мобільн�
 - Ширини екрана в класах Tailwind: 375 — без префікса, 768 — `md:`, 1024 — `lg:`, 1440 — `xl:` (діє від 1280). `sm:` і `2xl:` не використовувати.
 - Секції сторінок лежать у `src/components/sections/` (один файл — одна секція). Це не компоненти дизайн-системи: історій і docs у Storybook вони не потребують.
 - Шапка і футер — лише в `src/app/(site)/layout.tsx`, сторінки їх не повторюють. Нові сторінки сайту створюй у `src/app/(site)/`; поза нею — тільки адмінка `/keystatic`.
-- Контент кейсів — у колекції Work: `src/content/work/<slug>.mdoc`, картинки в `src/assets/works/<slug>/`. Поля описані в `keystatic.config.ts`.
+- Контент кейсів — у колекції Work: `src/content/work/<slug>.mdoc`, картинки в `src/assets/works/<slug>/`. Поля описані в `keystatic.config.ts`. На сторінках бери кейси лише через `src/lib/works.ts`: там відсіюються чернетки.
+- Кожна сторінка експортує свої метадані через `pageMetadata()` із `src/lib/metadata.ts` (заголовок вкладки, опис, назва для шерингу).
 
 # Посилання
 
@@ -94,5 +95,6 @@ UI/UX-портфоліо (Anastasi-Design): дизайнерка мобільн�
 - Спільне для всіх сторінок (шапка, футер, обгортка в layout): [docs/layout.md](docs/layout.md)
 - Опис сторінки «Про мене» (`/about`): [docs/about.md](docs/about.md)
 - Опис сторінки «Контакти» (`/contact`): [docs/contact.md](docs/contact.md)
+- Опис сторінок робіт (`/work`, `/work/<slug>`), чернетки: [docs/work.md](docs/work.md)
 - Адмінка кейсів Keystatic (`/keystatic`, лише локально): [docs/keystatic.md](docs/keystatic.md)
 - Storybook (документація дизайн-системи): `npm run storybook` → http://localhost:6006. Сторінка токенів — `src/foundations/Tokens.mdx` (Foundations/Tokens).
