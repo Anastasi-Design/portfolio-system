@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { jersey25, jetBrainsMono } from "./fonts";
 import "./globals.css";
+import { SITE_URL } from "@/lib/metadata";
 
+// заголовок, опис і назву для шерингу кожна сторінка задає сама через pageMetadata()
 export const metadata: Metadata = {
-  title: "Anastasi-Design — Product designer",
-  description:
-    "I design mobile app interfaces, from initial user flows to screens ready for development.",
+  metadataBase: new URL(SITE_URL),
 };
 
 // шапка, футер і фон-сітка — у (site)/layout.tsx, щоб їх не було в адмінці /keystatic

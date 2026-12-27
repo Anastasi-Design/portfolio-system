@@ -61,8 +61,8 @@ export default function Works({ works }: { works: Work[] }) {
           <Card
             key={cards[active].href}
             {...cards[active]}
-            sizes="(min-width: 1024px) 40vw, 100vw"
-            className="w-full md:w-3/4 lg:w-2/5"
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            className={`w-full md:w-3/4 ${showSides ? "lg:w-2/5" : "lg:w-1/2"}`}
           />
           {showSides && (
             <div className="hidden lg:block lg:w-1/4">

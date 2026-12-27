@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
 import WorkList from "@/components/sections/WorkList";
 import { getPublishedWorks } from "@/lib/works";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "My works — Anastasi-Design",
   description:
     "UI/UX case studies by Anastasiia: mobile apps and websites, from the first research to final screens.",
-};
+  path: "/work",
+});
 
 export default async function WorkPage() {
   const works = await getPublishedWorks();

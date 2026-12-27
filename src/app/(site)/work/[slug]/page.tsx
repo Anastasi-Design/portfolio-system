@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import CaseStudy from "@/components/sections/CaseStudy";
+import { pageMetadata } from "@/lib/metadata";
 import { getAllWorkSlugs, getPublishedWork } from "@/lib/works";
 
 /**
@@ -12,11 +13,13 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {
   const work = await getPublishedWork((await params).slug);
-  if (!work) notFound();
-  return {
+  if (!work) return { title: "Page not found — Anastasi-Design" };
+  return pageMetadata({
     title: `${work.title} — Anastasi-Design`,
     description: work.summary,
-  };
+    path: work.href,
+    image: work.ogImage,
+  });
 }
 
 export default async function CasePage({ params }: PageProps<"/work/[slug]">) {

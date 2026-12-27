@@ -1,11 +1,12 @@
-import type { Metadata } from "next";
 import AboutMe from "@/components/sections/AboutMe";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "About me — Anastasi-Design",
   description:
     "Anastasiia Liskova-Havrylenko, UI/UX designer of mobile app interfaces: study projects, teamwork and nearly 4 years of learning design.",
-};
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (

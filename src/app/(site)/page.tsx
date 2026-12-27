@@ -3,7 +3,15 @@ import Works from "@/components/sections/Works";
 import About from "@/components/sections/About";
 import Process from "@/components/sections/Process";
 import Form from "@/components/sections/Form";
+import { pageMetadata } from "@/lib/metadata";
 import { getPublishedWorks } from "@/lib/works";
+
+export const metadata = pageMetadata({
+  title: "Anastasi-Design — Product designer",
+  description:
+    "I design mobile app interfaces, from initial user flows to screens ready for development.",
+  path: "/",
+});
 
 export default async function Home() {
   const works = await getPublishedWorks();

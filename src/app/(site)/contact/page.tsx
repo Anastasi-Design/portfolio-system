@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
 import ContactInfo from "@/components/sections/ContactInfo";
 import ContactFormSection from "@/components/sections/ContactFormSection";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Contact — Anastasi-Design",
   description:
     "Write to Anastasiia: e-mail, LinkedIn, Behance or the project form. Replies in 2-3 days.",
-};
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (
