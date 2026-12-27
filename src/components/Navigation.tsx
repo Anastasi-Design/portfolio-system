@@ -58,7 +58,7 @@ function MenuIcon({ open }: { open: boolean }) {
  * ```tsx
  * <Navigation
  *   items={[
- *     { label: "MY WORKS", href: "/#works" },
+ *     { label: "MY WORKS", href: "/work" },
  *     { label: "ABOUT ME", href: "/about" },
  *     { label: "CONTACT ME", href: "/contact", mobileOnly: true },
  *   ]}

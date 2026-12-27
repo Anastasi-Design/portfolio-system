@@ -1,30 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
+import type { Work } from "@/lib/works";
 import { Button } from "../Button";
 import { Card } from "../Card";
-import bakery from "@/assets/works/bakery.png";
-import lingoMeter from "@/assets/works/lingo-meter.png";
-import safePlace from "@/assets/works/safe-place.png";
-
-// сторінок кейсів ще немає — посилання-заглушки
-const works = [
-  {
-    href: "#works",
-    image: bakery,
-    alt: "Toronto Cupcakes — cakes and more, desserts delivery website",
-  },
-  {
-    href: "#works",
-    image: lingoMeter,
-    alt: "Lingo Meter — learning languages app",
-  },
-  {
-    href: "#works",
-    image: safePlace,
-    alt: "Safe Place — UX/UI case study",
-  },
-];
 
 /** Піксельна точка пагінації: залита — поточна картка, контурна — решта. */
 function Dot({ active }: { active: boolean }) {
@@ -39,9 +19,19 @@ function Dot({ active }: { active: boolean }) {
   );
 }
 
-export default function Works() {
-  const [active, setActive] = useState(1);
-  const count = works.length;
+/** Опубліковані кейси з колекції Work; чернеток тут немає. */
+export default function Works({ works }: { works: Work[] }) {
+  const cards = works.map((work) => ({
+    href: work.href,
+    image: work.cover,
+    // назва кейсу на початку: це й назва посилання
+    alt: `${work.title}. ${work.coverAlt}`,
+  }));
+  const count = cards.length;
+  // кейс посередині списку: з трьох — другий, з двох — перший
+  const [active, setActive] = useState(Math.floor((count - 1) / 2));
+  // бокові картки — лише від трьох кейсів, інакше той самий кейс стояв би з обох боків
+  const showSides = count >= 3;
   const prev = (active + count - 1) % count;
   const next = (active + 1) % count;
 
@@ -63,18 +53,22 @@ export default function Works() {
           1024/1440: «<  мала · велика · мала  >», точки окремим рядком під ними. */}
       <div className="flex w-full flex-wrap items-center justify-center gap-x-6 gap-y-8 lg:gap-x-4">
         <div className="order-1 flex w-full items-center justify-center gap-4 lg:order-2 lg:w-auto lg:flex-1 lg:gap-6">
-          <div className="hidden lg:block lg:w-1/4">
-            <Card key={works[prev].alt} {...works[prev]} sizes="25vw" />
-          </div>
+          {showSides && (
+            <div className="hidden lg:block lg:w-1/4">
+              <Card key={cards[prev].href} {...cards[prev]} sizes="25vw" />
+            </div>
+          )}
           <Card
-            key={works[active].alt}
-            {...works[active]}
+            key={cards[active].href}
+            {...cards[active]}
             sizes="(min-width: 1024px) 40vw, 100vw"
             className="w-full md:w-3/4 lg:w-2/5"
           />
-          <div className="hidden lg:block lg:w-1/4">
-            <Card key={works[next].alt} {...works[next]} sizes="25vw" />
-          </div>
+          {showSides && (
+            <div className="hidden lg:block lg:w-1/4">
+              <Card key={cards[next].href} {...cards[next]} sizes="25vw" />
+            </div>
+          )}
         </div>
 
         <Button
@@ -87,8 +81,8 @@ export default function Works() {
         </Button>
 
         <div className="order-3 flex items-center justify-center gap-4 text-ink lg:order-4 lg:w-full">
-          {works.map((work, index) => (
-            <Dot key={work.alt} active={index === active} />
+          {cards.map((card, index) => (
+            <Dot key={card.href} active={index === active} />
           ))}
           <p className="sr-only" aria-live="polite">
             Project {active + 1} of {count}
@@ -108,6 +102,13 @@ export default function Works() {
       <p className="max-w-md text-center font-display text-caption">
         Tip: click on card to learn more!
       </p>
+
+      <Link
+        href="/work"
+        className="rounded-control font-display text-body underline hover:text-accent focus:not-focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+      >
+        See all my works
+      </Link>
     </section>
   );
 }

@@ -9,7 +9,7 @@ import { Navigation } from "../Navigation";
 
 const navItems = [
   { label: "ABOUT ME", href: "/about" },
-  { label: "MY WORKS", href: "/#works" },
+  { label: "MY WORKS", href: "/work" },
   // до 1024 «CONTACT ME» — пункт меню-бургера; від 1024 — окрема кнопка праворуч
   { label: "CONTACT ME", href: "/contact", mobileOnly: true },
 ];
@@ -21,6 +21,8 @@ export default function Header() {
   const rawPathname = usePathname();
   const pathname =
     rawPathname.length > 1 ? rawPathname.replace(/\/+$/, "") : rawPathname;
+  // сторінка кейсу (/work/…) належить до розділу «MY WORKS»
+  const activeHref = pathname.startsWith("/work/") ? "/work" : pathname;
   const isContactPage = pathname === "/contact";
 
   return (
@@ -35,7 +37,7 @@ export default function Header() {
 
       <div className="ml-auto flex flex-wrap items-center gap-6">
         <LanguageSwitch value={locale} onChange={setLocale} />
-        <Navigation items={navItems} activeHref={pathname} />
+        <Navigation items={navItems} activeHref={activeHref} />
       </div>
 
       {/* від 1024; на сторінці /contact залита accent і має aria-current — так видно, що це поточна сторінка */}

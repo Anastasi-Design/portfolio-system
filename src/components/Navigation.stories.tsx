@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { Navigation } from "./Navigation";
 
 const items = [
-  { label: "MY WORKS", href: "/#works" },
+  { label: "MY WORKS", href: "/work" },
   { label: "ABOUT ME", href: "/about" },
   { label: "CONTACT ME", href: "/contact", mobileOnly: true },
 ];
@@ -40,7 +40,7 @@ const meta = {
 \`\`\`tsx
 <Navigation
   items={[
-    { label: "MY WORKS", href: "/#works" },
+    { label: "MY WORKS", href: "/work" },
     { label: "ABOUT ME", href: "/about" },
     { label: "CONTACT ME", href: "/contact", mobileOnly: true },
   ]}

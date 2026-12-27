@@ -3,8 +3,11 @@ import Works from "@/components/sections/Works";
 import About from "@/components/sections/About";
 import Process from "@/components/sections/Process";
 import Form from "@/components/sections/Form";
+import { getPublishedWorks } from "@/lib/works";
 
-export default function Home() {
+export default async function Home() {
+  const works = await getPublishedWorks();
+
   return (
     // сітка на фоні — у (site)/layout.tsx.
     // overflow-clip: прозорий край збільшеного колажу у формі звисає нижче сітки й подовжував сторінку порожньою смугою
@@ -24,11 +27,14 @@ export default function Home() {
         </div>
       </div>
 
-      <div className="border-b-8 border-accent px-6 pb-section md:px-8">
-        <div className="mx-auto w-full max-w-page">
-          <Works />
+      {/* без опублікованих кейсів секції немає */}
+      {works.length > 0 && (
+        <div className="border-b-8 border-accent px-6 pb-section md:px-8">
+          <div className="mx-auto w-full max-w-page">
+            <Works works={works} />
+          </div>
         </div>
-      </div>
+      )}
 
       <div className="border-b-8 border-accent px-6 pb-section md:px-8">
         <div className="mx-auto w-full max-w-page">
