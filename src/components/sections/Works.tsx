@@ -50,7 +50,7 @@ export default function Works({ works }: { works: Work[] }) {
 
       {/* 375/768: картка на всю ширину, під нею «<  точки  >».
           1024/1440: «<  мала · велика · мала  >», точки окремим рядком під ними. */}
-      <div className="flex w-full flex-wrap items-center justify-center gap-x-6 gap-y-8 lg:gap-x-4">
+      <div className="flex w-full flex-wrap items-center justify-center gap-x-4 gap-y-8 md:gap-x-6 lg:gap-x-4">
         <div
           data-reveal-group=""
           className="order-1 flex w-full items-center justify-center gap-4 lg:order-2 lg:w-auto lg:flex-1 lg:gap-6"
@@ -84,7 +84,7 @@ export default function Works({ works }: { works: Work[] }) {
           </Button>
         </div>
 
-        <div data-reveal="item" className="order-3 flex items-center justify-center gap-4 text-ink lg:order-4 lg:w-full">
+        <div data-reveal="item" className="order-3 flex items-center justify-center gap-2 text-ink md:gap-4 lg:order-4 lg:w-full">
           {cards.map((card, index) => (
             <Dot key={card.href} active={index === active} />
           ))}
