@@ -1,0 +1,14 @@
+/* Перетікання між сторінками сайту (crossfade): стара сторінка плавно змінюється новою.
+   Файл підключає лише (site)/layout.tsx, тому адмінки /keystatic він не стосується.
+   Діє для звичайних посилань <a>; next/link сторінку не перезавантажує, і перетікання з ним не буде.
+   Браузер без підтримки просто відкриває сторінку, як раніше. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 250ms;
+}

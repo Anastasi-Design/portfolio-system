@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import catPhone from "@/assets/footer/cat-phone.png";
 import { BEHANCE_URL, LINKEDIN_URL } from "@/lib/contacts";
 
@@ -81,12 +80,12 @@ export default function Footer() {
           <ul className="flex flex-col gap-4 md:flex-row md:gap-8">
             {pages.map(({ label, href }) => (
               <li key={href} data-reveal="item">
-                <Link
+                <a
                   href={href}
                   className="rounded-control font-mono text-body underline hover:text-accent focus:not-focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
                 >
                   {label}
-                </Link>
+                </a>
               </li>
             ))}
           </ul>

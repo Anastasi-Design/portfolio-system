@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 import type { Work } from "@/lib/works";
 import { Button } from "../Button";
@@ -105,13 +104,13 @@ export default function Works({ works }: { works: Work[] }) {
         Tip: click on card to learn more!
       </p>
 
-      <Link
+      <a
         data-reveal="item"
         href="/work"
         className="rounded-control font-display text-body underline hover:text-accent focus:not-focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
       >
         See all my works
-      </Link>
+      </a>
     </section>
   );
 }

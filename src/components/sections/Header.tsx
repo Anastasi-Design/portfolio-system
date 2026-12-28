@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Button } from "../Button";
 import { LanguageSwitch, type Locale } from "../LanguageSwitch";
@@ -27,13 +26,13 @@ export default function Header() {
 
   return (
     <header id="header" className="flex flex-wrap items-center gap-4 px-6 py-6 md:px-8">
-      <Link
+      <a
         href="/"
         aria-current={pathname === "/" ? "page" : undefined}
         className="rounded-control font-display text-body hover:text-accent focus:not-focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
       >
         Anastasi-Design
-      </Link>
+      </a>
 
       <div className="ml-auto flex flex-wrap items-center gap-6">
         <LanguageSwitch value={locale} onChange={setLocale} />

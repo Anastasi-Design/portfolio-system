@@ -6,6 +6,7 @@ import Header from "@/components/sections/Header";
 import Footer from "@/components/sections/Footer";
 import PreviewBar from "@/components/sections/PreviewBar";
 import { HeaderHeight } from "./header-height";
+import "./page-transition.css";
 
 /** Спільне для сторінок сайту. Адмінка (/keystatic) сюди не входить, тому шапки й футера не має. */
 export default function SiteLayout({ children }: { children: ReactNode }) {

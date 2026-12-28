@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { ContactForm } from "../ContactForm";
 import { sendContactForm } from "@/app/actions";
 
@@ -20,12 +19,12 @@ export default function Form() {
           relative z-10 — щоб у будь-якому разі був над колажем */}
       <p data-reveal="text" className="relative z-10 font-mono text-small md:mt-8 md:text-body lg:mt-section">
         Prefer e-mail or LinkedIn?{" "}
-        <Link
+        <a
           href="/contact"
           className="rounded-control font-display underline hover:text-accent focus:not-focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
         >
           See all my contacts
-        </Link>
+        </a>
       </p>
     </section>
   );

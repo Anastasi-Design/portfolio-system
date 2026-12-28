@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import photo from "@/assets/about/photo.jpg";
 
 export default function About() {
@@ -21,13 +20,13 @@ export default function About() {
           pretty, but usable too.
         </p>
 
-        <Link
+        <a
           data-reveal="item"
           href="/about"
           className="self-start rounded-control font-display text-body underline hover:text-accent focus:not-focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
         >
           More about me
-        </Link>
+        </a>
       </div>
 
       <div data-reveal="photo" className="w-full max-w-xl lg:w-5/12 lg:shrink-0">
