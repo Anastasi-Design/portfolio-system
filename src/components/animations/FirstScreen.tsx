@@ -26,6 +26,7 @@ interface FirstScreenProps {
 
 /**
  * Поява першого екрана: мітка, заголовок по словах, текст, кнопки, фото згори вниз.
+ * Грає при кожному відкритті сторінки, зокрема повторному (на відміну від появ при скролі).
  *
  * Елемент усередині позначається атрибутом `data-intro="label | title | text | action | photo | card"`.
  * Те, що при відкритті нижче екрана (телефон), з'являється при скролі, як у ScrollReveal.
@@ -81,15 +82,9 @@ export function FirstScreen({ children, className }: FirstScreenProps) {
           );
         }
 
-        // повернення на сторінку: перший екран уже з'являвся
-        if ("introPlayed" in root.dataset) return stopReveal;
-
         // lazy: false — початкові стилі записуються одразу, а не в наступному кадрі, коли вміст уже міг би блимнути
         const timeline = gsap.timeline({
           defaults: { ease: "power2.out", lazy: false },
-          onStart: () => {
-            root.dataset.introPlayed = "";
-          },
           onComplete: () => {
             delete root.dataset.introPlaying;
           },
