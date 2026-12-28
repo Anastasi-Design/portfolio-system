@@ -2,7 +2,7 @@
 
 import { type ReactNode, useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
-import { revealOnScroll } from "./reveal";
+import { motionQueries, revealOnScroll } from "./reveal";
 
 interface ScrollRevealProps {
   children: ReactNode;
@@ -20,6 +20,8 @@ interface ScrollRevealProps {
  *
  * `data-reveal-group` на спільній обгортці: елементи всередині стартують разом, коли заходить уся група.
  *
+ * Коли в системі ввімкнено «Зменшити рух», усе це лише проявляється на своєму місці.
+ *
  * `Button` познач на обгортці: у неї свій `transition-opacity`.
  */
 export function ScrollReveal({ children, className }: ScrollRevealProps) {
@@ -30,7 +32,8 @@ export function ScrollReveal({ children, className }: ScrollRevealProps) {
       const root = rootRef.current;
       if (!root) return;
 
-      gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", (context) => {
+      gsap.matchMedia().add(motionQueries, (context) => {
+        const reduced = Boolean(context.conditions?.reduced);
         const elements = gsap.utils
           .toArray<HTMLElement>("[data-reveal]", root)
           // абзац усередині рядка списку з'являється разом із рядком
@@ -49,7 +52,7 @@ export function ScrollReveal({ children, className }: ScrollRevealProps) {
         const prepare = () => {
           context.add(() => {
             root.dataset.revealReady = "on";
-            stopReveal = revealOnScroll(elements);
+            stopReveal = revealOnScroll(elements, reduced);
           });
         };
 

@@ -10,6 +10,16 @@ const STAGGER = 0.12;
 const CARD_STAGGER = 0.25;
 const MAX_WAIT = 0.8;
 
+/**
+ * Умови для `gsap.matchMedia()`: одна з двох завжди діє.
+ * `reduced` — у системі ввімкнено «Зменшити рух»: лишається тільки проявлення (opacity),
+ * без зсувів, масштабування, розкриття й руху за скролом.
+ */
+export const motionQueries = {
+  motion: "(prefers-reduced-motion: no-preference)",
+  reduced: "(prefers-reduced-motion: reduce)",
+};
+
 /** На скільки пікселів фото відстає від скролу в кожен бік. */
 export const parallaxShift = () => (window.innerWidth >= 1024 ? 24 : 12);
 
@@ -26,9 +36,14 @@ function startOf(element: HTMLElement) {
 }
 
 /** Готова до запуску поява одного елемента: одразу ставить його в початковий стан. */
-function createReveal(element: HTMLElement) {
+function createReveal(element: HTMLElement, reduced: boolean) {
   // lazy: false — початкові стилі записуються одразу, інакше вміст міг би блимнути
   const base = { paused: true, lazy: false, ease: "power2.out" };
+
+  // «Зменшити рух»: будь-який елемент лише проявляється на своєму місці
+  if (reduced) {
+    return gsap.from(element, { ...base, opacity: 0, duration: 0.6, clearProps: "opacity" });
+  }
 
   switch (roleOf(element)) {
     case "title": {
@@ -96,15 +111,17 @@ function createParallax(frame: HTMLElement) {
  * тож після повернення на сторінку він одразу видимий.
  * Викликати всередині useGSAP; повертає функцію, яку треба викликати при прибиранні.
  */
-export function revealOnScroll(elements: HTMLElement[]) {
+export function revealOnScroll(elements: HTMLElement[], reduced: boolean) {
   let active = true;
 
-  elements.filter((element) => roleOf(element) === "photo").forEach(createParallax);
+  if (!reduced) {
+    elements.filter((element) => roleOf(element) === "photo").forEach(createParallax);
+  }
 
   const reveals = new Map(
     elements
       .filter((element) => !("revealed" in element.dataset))
-      .map((element) => [element, createReveal(element)]),
+      .map((element) => [element, createReveal(element, reduced)]),
   );
 
   if (reveals.size > 0) {

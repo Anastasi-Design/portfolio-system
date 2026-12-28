@@ -2,7 +2,7 @@
 
 import { type ReactNode, useRef } from "react";
 import { gsap, SplitText, useGSAP } from "@/lib/gsap";
-import { parallaxShift, revealOnScroll } from "./reveal";
+import { motionQueries, parallaxShift, revealOnScroll } from "./reveal";
 
 /**
  * Хто за ким з'являється. `next` — через скільки секунд після початку цієї групи стартує наступна,
@@ -31,6 +31,7 @@ interface FirstScreenProps {
  * Елемент усередині позначається атрибутом `data-intro="label | title | text | action | photo | card"`.
  * Те, що при відкритті нижче екрана (телефон), з'являється при скролі, як у ScrollReveal.
  * Кнопку познач на обгортці: у самої `Button` є свій `transition-opacity`, він сповільнив би появу.
+ * Коли в системі ввімкнено «Зменшити рух», елементи по черзі проявляються, але не рухаються.
  * До старту елементи ховає правило `[data-first-screen]` у globals.css.
  */
 export function FirstScreen({ children, className }: FirstScreenProps) {
@@ -41,7 +42,8 @@ export function FirstScreen({ children, className }: FirstScreenProps) {
       const root = rootRef.current;
       if (!root) return;
 
-      gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.matchMedia().add(motionQueries, (context) => {
+        const reduced = Boolean(context.conditions?.reduced);
         const all = gsap.utils.toArray<HTMLElement>("[data-intro]", root);
 
         // скрипт завантажився запізно, і CSS уже показав вміст: не ховаємо його вдруге
@@ -62,11 +64,11 @@ export function FirstScreen({ children, className }: FirstScreenProps) {
             window.innerHeight * (element.dataset.intro === "card" ? 0.9 : 1);
         const below = all.filter(isBelow);
         const visible = all.filter((element) => !below.includes(element));
-        const stopReveal = revealOnScroll(below);
+        const stopReveal = revealOnScroll(below, reduced);
 
         // фото трохи відстає від скролу; починає зі свого місця
         const photos = visible.filter((element) => element.dataset.intro === "photo");
-        if (photos.length > 0) {
+        if (photos.length > 0 && !reduced) {
           gsap.fromTo(
             photos,
             { y: 0 },
@@ -98,7 +100,19 @@ export function FirstScreen({ children, className }: FirstScreenProps) {
           const elements = visible.filter((element) => element.dataset.intro === role);
           if (elements.length === 0) continue;
 
-          if (role === "photo") {
+          if (reduced) {
+            // «Зменшити рух»: та сама черга, але елементи лише проявляються на своєму місці
+            timeline.from(
+              elements,
+              {
+                autoAlpha: 0,
+                duration,
+                stagger: { amount: spread },
+                clearProps: "opacity,visibility",
+              },
+              at,
+            );
+          } else if (role === "photo") {
             timeline.fromTo(
               elements,
               { clipPath: "inset(0% 0% 100% 0%)" },
