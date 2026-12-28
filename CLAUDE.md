@@ -74,6 +74,8 @@ UI/UX-портфоліо (Anastasi-Design): дизайнерка мобільн�
 
 # Анімації
 
+Перед будь-якою роботою з рухом (анімація, hover, перехід, нова сторінка чи секція) відкрий скіл `project-motion` ([.claude/skills/project-motion/SKILL.md](.claude/skills/project-motion/SKILL.md)): там правила руху цього проєкту з прикладами. Він доповнює скіли `gsap-*`; якщо вони розходяться, діє `project-motion`.
+
 Для анімацій використовуємо GSAP. Інших бібліотек анімацій не додавати. Стани кнопок, полів і карток (hover, focus, active) — лише на класах Tailwind: `transition` із `duration-200` (збільшення обкладинки — `duration-300`), зміна розміру — тільки через `scale` з `motion-safe:`.
 
 - `src/lib/gsap.ts` — спільне налаштування: тут реєструються плагіни. `gsap`, `useGSAP`, `ScrollTrigger` і `SplitText` імпортуй лише звідси (`@/lib/gsap`), не напряму з пакетів.
