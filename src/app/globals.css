@@ -75,10 +75,38 @@ body {
     visibility: hidden;
     animation: first-screen-fallback 0s 3s forwards;
   }
+
+  /* Поява при скролі (ScrollReveal.tsx). Тут opacity, а не visibility: сховані посилання
+     лишаються доступними з клавіатури, і фокус сам прокручує сторінку до них */
+  [data-scroll-reveal]:not([data-reveal-ready="on"]) [data-reveal] {
+    opacity: 0;
+  }
+
+  [data-scroll-reveal]:not([data-reveal-ready]) [data-reveal] {
+    animation: scroll-reveal-fallback 0s 3s forwards;
+  }
 }
 
 @keyframes first-screen-fallback {
   to {
     visibility: visible;
+  }
+}
+
+@keyframes scroll-reveal-fallback {
+  to {
+    opacity: 1;
+  }
+}
+
+/* друк і збереження в PDF: видно й те, до чого ще не догорнули */
+@media print {
+  [data-first-screen] [data-intro],
+  [data-scroll-reveal] [data-reveal],
+  [data-scroll-reveal] [data-reveal="title"] * {
+    visibility: visible !important;
+    opacity: 1 !important;
+    clip-path: none !important;
+    transform: none !important;
   }
 }

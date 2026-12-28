@@ -49,7 +49,7 @@ export default function Process() {
       aria-labelledby="process-title"
       className="flex flex-col gap-8"
     >
-      <h2 id="process-title" className="max-w-md font-display text-display">
+      <h2 data-reveal="title" id="process-title" className="max-w-md font-display text-display">
         How i work: from flow to screens
       </h2>
 
@@ -59,17 +59,19 @@ export default function Process() {
           key={step.alt}
           className={`flex flex-col gap-8 lg:items-center lg:justify-between ${step.imageLeft ? "lg:flex-row" : "lg:flex-row-reverse"}`}
         >
-          <Image
-            src={step.image}
-            alt={step.alt}
-            className={`h-auto w-full lg:shrink-0 ${step.imageClassName}`}
-            sizes="(min-width: 1024px) 33vw, 448px"
-          />
+          <div data-reveal="photo" className={`w-full lg:shrink-0 ${step.imageClassName}`}>
+            <Image
+              src={step.image}
+              alt={step.alt}
+              className="h-auto w-full"
+              sizes="(min-width: 1024px) 33vw, 448px"
+            />
+          </div>
 
           {/* абзаци йдуть один під одним без відступу, як у макеті */}
           <div className="flex max-w-2xl flex-col">
             {step.paragraphs.map((text) => (
-              <p key={text} className="font-mono text-small md:text-lead">
+              <p key={text} data-reveal="text" className="font-mono text-small md:text-lead">
                 {text}
               </p>
             ))}

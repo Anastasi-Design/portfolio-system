@@ -45,7 +45,7 @@ export default function Works({ works }: { works: Work[] }) {
       aria-roledescription="carousel"
       className="flex flex-col items-center gap-8"
     >
-      <h2 id="works-title" className="text-center font-display text-display">
+      <h2 data-reveal="title" id="works-title" className="text-center font-display text-display">
         My works
       </h2>
 
@@ -54,33 +54,35 @@ export default function Works({ works }: { works: Work[] }) {
       <div className="flex w-full flex-wrap items-center justify-center gap-x-6 gap-y-8 lg:gap-x-4">
         <div className="order-1 flex w-full items-center justify-center gap-4 lg:order-2 lg:w-auto lg:flex-1 lg:gap-6">
           {showSides && (
-            <div className="hidden lg:block lg:w-1/4">
+            <div data-reveal="card" className="hidden lg:block lg:w-1/4">
               <Card key={cards[prev].href} {...cards[prev]} sizes="25vw" />
             </div>
           )}
-          <Card
-            key={cards[active].href}
-            {...cards[active]}
-            sizes="(min-width: 1024px) 50vw, 100vw"
+          {/* обгортки карток лишаються на місці, коли карусель гортають: поява — лише перший раз */}
+          <div
+            data-reveal="card"
             className={`w-full md:w-3/4 ${showSides ? "lg:w-2/5" : "lg:w-1/2"}`}
-          />
+          >
+            <Card
+              key={cards[active].href}
+              {...cards[active]}
+              sizes="(min-width: 1024px) 50vw, 100vw"
+            />
+          </div>
           {showSides && (
-            <div className="hidden lg:block lg:w-1/4">
+            <div data-reveal="card" className="hidden lg:block lg:w-1/4">
               <Card key={cards[next].href} {...cards[next]} sizes="25vw" />
             </div>
           )}
         </div>
 
-        <Button
-          variant="secondary"
-          aria-label="Previous project"
-          onClick={showPrev}
-          className="order-2 lg:order-1"
-        >
-          {"<"}
-        </Button>
+        <div data-reveal="item" className="order-2 flex lg:order-1">
+          <Button variant="secondary" aria-label="Previous project" onClick={showPrev}>
+            {"<"}
+          </Button>
+        </div>
 
-        <div className="order-3 flex items-center justify-center gap-4 text-ink lg:order-4 lg:w-full">
+        <div data-reveal="item" className="order-3 flex items-center justify-center gap-4 text-ink lg:order-4 lg:w-full">
           {cards.map((card, index) => (
             <Dot key={card.href} active={index === active} />
           ))}
@@ -89,21 +91,19 @@ export default function Works({ works }: { works: Work[] }) {
           </p>
         </div>
 
-        <Button
-          variant="secondary"
-          aria-label="Next project"
-          onClick={showNext}
-          className="order-4 lg:order-3"
-        >
-          {">"}
-        </Button>
+        <div data-reveal="item" className="order-4 flex lg:order-3">
+          <Button variant="secondary" aria-label="Next project" onClick={showNext}>
+            {">"}
+          </Button>
+        </div>
       </div>
 
-      <p className="max-w-md text-center font-display text-caption">
+      <p data-reveal="text" className="max-w-md text-center font-display text-caption">
         Tip: click on card to learn more!
       </p>
 
       <Link
+        data-reveal="item"
         href="/work"
         className="rounded-control font-display text-body underline hover:text-accent focus:not-focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
       >

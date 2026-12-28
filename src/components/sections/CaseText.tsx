@@ -11,11 +11,12 @@ const components = {
   // h1 на сторінці один — назва кейсу, тому «Heading 1» з адмінки теж стає h2
   Heading: ({ level, children }: Children & { level: number }) =>
     level <= 2 ? (
-      <h2 className="font-display text-caption">{children}</h2>
+      <h2 data-reveal="title" className="font-display text-caption">{children}</h2>
     ) : (
-      <h3 className="font-display text-lead">{children}</h3>
+      <h3 data-reveal="title" className="font-display text-lead">{children}</h3>
     ),
-  Paragraph: ({ children }: Children) => <p>{children}</p>,
+  Paragraph: ({ children }: Children) => <p data-reveal="text">{children}</p>,
+  Item: ({ children }: Children) => <li data-reveal="item">{children}</li>,
   List: ({ ordered, children }: Children & { ordered: boolean }) =>
     ordered ? (
       <ol className="flex list-decimal flex-col gap-2 pl-8">{children}</ol>
@@ -35,8 +36,17 @@ const components = {
 const config: Config = {
   nodes: {
     heading: { render: "Heading", attributes: { level: { type: Number } } },
-    paragraph: { render: "Paragraph" },
+    // картинка в тексті — теж абзац; виносимо її з <p>, щоб вона з'являлась як фото, а не як текст
+    paragraph: {
+      transform: (node, config) => {
+        const children = node.transformChildren(config);
+        const [only] = children;
+        const isPicture = children.length === 1 && Tag.isTag(only) && only.name === "Picture";
+        return isPicture ? only : new Tag("Paragraph", {}, children);
+      },
+    },
     list: { render: "List", attributes: { ordered: { type: Boolean } } },
+    item: { render: "Item" },
     link: { render: "Link", attributes: { href: { type: String } } },
     // картинки додаються окремо: їхні файли треба спершу імпортувати
     image: {
@@ -64,12 +74,15 @@ export async function CaseTextBody({ content, loadImage }: CaseTextBodyProps) {
   const Picture = ({ src, alt }: { src: string; alt: string }) => {
     const image = images.get(src);
     return image ? (
-      <Image
-        src={image}
-        alt={alt}
-        className="h-auto w-full border-3 border-ink"
-        sizes="(min-width: 896px) 896px, 100vw"
-      />
+      // span, а не div: картинка може стояти й посеред абзацу
+      <span data-reveal="photo" className="block">
+        <Image
+          src={image}
+          alt={alt}
+          className="h-auto w-full border-3 border-ink"
+          sizes="(min-width: 896px) 896px, 100vw"
+        />
+      </span>
     ) : null;
   };
 

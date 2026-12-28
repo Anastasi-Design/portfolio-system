@@ -22,9 +22,9 @@ export default function CaseStudy({ work, children }: { work: Work; children: Re
             {work.title}
           </h1>
           <p data-intro="text" className="font-mono text-small md:text-body">{work.summary}</p>
-          <dl data-intro="text" className="flex flex-col gap-4 font-mono text-small">
+          <dl className="flex flex-col gap-4 font-mono text-small">
             {facts.map(({ label, value }) => (
-              <div key={label}>
+              <div key={label} data-intro="text">
                 <dt className="text-ink-muted">{label}</dt>
                 <dd>{value}</dd>
               </div>
@@ -32,25 +32,30 @@ export default function CaseStudy({ work, children }: { work: Work; children: Re
           </dl>
         </div>
 
-        <Image
-          data-intro="photo"
-          src={work.cover}
-          alt={work.coverAlt}
-          className="h-auto w-full border-3 border-ink md:max-w-2xl lg:w-1/2 lg:shrink-0"
-          sizes="(min-width: 1024px) 50vw, (min-width: 768px) 672px, 100vw"
-          priority
-        />
+        <div data-intro="photo" className="w-full md:max-w-2xl lg:w-1/2 lg:shrink-0">
+          <Image
+            src={work.cover}
+            alt={work.coverAlt}
+            className="h-auto w-full border-3 border-ink"
+            sizes="(min-width: 1024px) 50vw, (min-width: 768px) 672px, 100vw"
+            priority
+          />
+        </div>
       </FirstScreen>
 
       {children}
 
       <div className="flex flex-col items-start gap-6 md:flex-row">
-        <Button variant="primary" href="/contact">
-          LET’S WORK TOGETHER!
-        </Button>
-        <Button variant="secondary" href="/work">
-          ALL MY WORKS
-        </Button>
+        <div data-reveal="item" className="flex">
+          <Button variant="primary" href="/contact">
+            LET’S WORK TOGETHER!
+          </Button>
+        </div>
+        <div data-reveal="item" className="flex">
+          <Button variant="secondary" href="/work">
+            ALL MY WORKS
+          </Button>
+        </div>
       </div>
     </article>
   );

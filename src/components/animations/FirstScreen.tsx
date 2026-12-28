@@ -2,18 +2,21 @@
 
 import { type ReactNode, useRef } from "react";
 import { gsap, SplitText, useGSAP } from "@/lib/gsap";
+import { parallaxShift, revealOnScroll } from "./reveal";
 
 /**
  * Хто за ким з'являється. `next` — через скільки секунд після початку цієї групи стартує наступна,
  * `spread` — на скільки розтягнута черга всередині групи (слова заголовка, абзаци).
- * Коли є всі групи, вихід триває рівно 1,5 с; відсутня група пропускається разом зі своєю паузою.
+ * Весь вихід — до 1,5 с; відсутня група пропускається разом зі своєю паузою.
+ * `photo` і `card` розкриваються згори вниз; на одній сторінці буває щось одне.
  */
 const steps = [
-  { role: "label", duration: 0.4, spread: 0, next: 0.15 },
+  { role: "label", duration: 0.5, spread: 0, next: 0.15 },
   { role: "title", duration: 0.5, spread: 0.3, next: 0.3 },
-  { role: "text", duration: 0.4, spread: 0.1, next: 0.2 },
-  { role: "action", duration: 0.4, spread: 0.1, next: 0.15 },
+  { role: "text", duration: 0.5, spread: 0.15, next: 0.2 },
+  { role: "action", duration: 0.5, spread: 0.1, next: 0.15 },
   { role: "photo", duration: 0.7, spread: 0, next: 0 },
+  { role: "card", duration: 0.7, spread: 0.1, next: 0 },
 ] as const;
 
 interface FirstScreenProps {
@@ -24,7 +27,8 @@ interface FirstScreenProps {
 /**
  * Поява першого екрана: мітка, заголовок по словах, текст, кнопки, фото згори вниз.
  *
- * Елемент усередині позначається атрибутом `data-intro="label | title | text | action | photo"`.
+ * Елемент усередині позначається атрибутом `data-intro="label | title | text | action | photo | card"`.
+ * Те, що при відкритті нижче екрана (телефон), з'являється при скролі, як у ScrollReveal.
  * Кнопку познач на обгортці: у самої `Button` є свій `transition-opacity`, він сповільнив би появу.
  * До старту елементи ховає правило `[data-first-screen]` у globals.css.
  */
@@ -37,33 +41,71 @@ export function FirstScreen({ children, className }: FirstScreenProps) {
       if (!root) return;
 
       gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
-        const find = (role: string) =>
-          gsap.utils.toArray<HTMLElement>(`[data-intro="${role}"]`, root);
+        const all = gsap.utils.toArray<HTMLElement>("[data-intro]", root);
 
         // скрипт завантажився запізно, і CSS уже показав вміст: не ховаємо його вдруге
-        const first = root.querySelector("[data-intro]");
         const alreadyShown =
           !("introReady" in root.dataset) &&
-          first !== null &&
-          getComputedStyle(first).visibility === "visible";
+          all.length > 0 &&
+          getComputedStyle(all[0]).visibility === "visible";
 
         // далі початковий стан тримає GSAP, а не CSS
         root.dataset.introReady = "";
         if (alreadyShown) return;
 
+        // що видно одразу — у спільний вихід, що нижче екрана — при скролі
+        const isBelow = (element: HTMLElement) =>
+          "revealed" in element.dataset ||
+          element.getBoundingClientRect().top + window.scrollY >= window.innerHeight;
+        const below = all.filter(isBelow);
+        const visible = all.filter((element) => !below.includes(element));
+        const stopReveal = revealOnScroll(below);
+
+        // фото трохи відстає від скролу; починає зі свого місця
+        const photos = visible.filter((element) => element.dataset.intro === "photo");
+        if (photos.length > 0) {
+          gsap.fromTo(
+            photos,
+            { y: 0 },
+            {
+              y: () => parallaxShift(),
+              ease: "none",
+              scrollTrigger: {
+                trigger: root,
+                start: 0,
+                end: "bottom top",
+                scrub: true,
+                invalidateOnRefresh: true,
+              },
+            },
+          );
+        }
+
+        // повернення на сторінку: перший екран уже з'являвся
+        if ("introPlayed" in root.dataset) return stopReveal;
+
         // lazy: false — початкові стилі записуються одразу, а не в наступному кадрі, коли вміст уже міг би блимнути
-        const timeline = gsap.timeline({ defaults: { ease: "power2.out", lazy: false } });
+        const timeline = gsap.timeline({
+          defaults: { ease: "power2.out", lazy: false },
+          onStart: () => {
+            root.dataset.introPlayed = "";
+          },
+          onComplete: () => {
+            delete root.dataset.introPlaying;
+          },
+        });
+        root.dataset.introPlaying = "";
         let at = 0;
 
         for (const { role, duration, spread, next } of steps) {
-          const elements = find(role);
+          const elements = visible.filter((element) => element.dataset.intro === role);
           if (elements.length === 0) continue;
 
-          if (role === "photo") {
+          if (role === "photo" || role === "card") {
             timeline.fromTo(
               elements,
               { clipPath: "inset(0% 0% 100% 0%)" },
-              { clipPath: "inset(0% 0% 0% 0%)", duration, clearProps: "clipPath" },
+              { clipPath: "inset(0% 0% 0% 0%)", duration, stagger: { amount: spread }, clearProps: "clipPath" },
               at,
             );
           } else {
@@ -84,6 +126,11 @@ export function FirstScreen({ children, className }: FirstScreenProps) {
           }
           at += next;
         }
+
+        return () => {
+          delete root.dataset.introPlaying;
+          stopReveal();
+        };
       });
     },
     { scope: rootRef },

@@ -47,18 +47,18 @@ export default function Footer() {
       className="flex flex-col items-center gap-8 lg:flex-row lg:items-center lg:justify-between"
     >
       <div className="flex w-full flex-col items-start gap-8 lg:w-auto">
-        <h2 className="max-w-sm font-display text-display">
+        <h2 data-reveal="title" className="max-w-sm font-display text-display">
           Thank you for your attention!
         </h2>
 
-        <p className="font-mono text-body">Waiting for your text!</p>
+        <p data-reveal="text" className="font-mono text-body">Waiting for your text!</p>
 
         <div className="flex flex-col gap-6">
-          <p className="font-mono text-body">You can find me on:</p>
+          <p data-reveal="text" className="font-mono text-body">You can find me on:</p>
 
           <ul className="flex flex-col gap-6">
             {profiles.map(({ label, href, Icon }) => (
-              <li key={label}>
+              <li key={label} data-reveal="item">
                 <a
                   href={href}
                   target="_blank"
@@ -80,7 +80,7 @@ export default function Footer() {
         <nav aria-label="Сторінки сайту">
           <ul className="flex flex-col gap-4 md:flex-row md:gap-8">
             {pages.map(({ label, href }) => (
-              <li key={href}>
+              <li key={href} data-reveal="item">
                 <Link
                   href={href}
                   className="rounded-control font-mono text-body underline hover:text-accent focus:not-focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
@@ -93,12 +93,14 @@ export default function Footer() {
         </nav>
       </div>
 
-      <Image
-        src={catPhone}
-        alt="Illustration of a cat talking on a rotary phone"
-        sizes="(min-width: 1024px) 50vw, 100vw"
-        className="h-auto w-full max-w-2xl lg:w-1/2"
-      />
+      <div data-reveal="photo" className="w-full max-w-2xl lg:w-1/2">
+        <Image
+          src={catPhone}
+          alt="Illustration of a cat talking on a rotary phone"
+          sizes="(min-width: 1024px) 50vw, 100vw"
+          className="h-auto w-full"
+        />
+      </div>
     </footer>
   );
 }

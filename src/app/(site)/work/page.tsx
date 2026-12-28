@@ -1,3 +1,5 @@
+import { ScrollReveal } from "@/components/animations/ScrollReveal";
+import { SectionLine } from "@/components/animations/SectionLine";
 import { FirstScreen } from "@/components/animations/FirstScreen";
 import WorkList from "@/components/sections/WorkList";
 import { getPublishedWorks } from "@/lib/works";
@@ -15,10 +17,13 @@ export default async function WorkPage() {
 
   return (
     // шапка й футер — у layout. Лінія accent під секцією відділяє її від футера, як на головній
-    <div className="border-b-8 border-accent px-6 pt-8 pb-section md:px-8">
-      <FirstScreen className="mx-auto w-full max-w-page">
-        <WorkList works={works} />
-      </FirstScreen>
-    </div>
+    <ScrollReveal>
+      <div className="px-6 pt-8 pb-section md:px-8">
+        <FirstScreen className="mx-auto w-full max-w-page">
+          <WorkList works={works} />
+        </FirstScreen>
+      </div>
+      <SectionLine />
+    </ScrollReveal>
   );
 }

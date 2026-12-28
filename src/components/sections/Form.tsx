@@ -9,7 +9,7 @@ export default function Form() {
       aria-labelledby="form-title"
       className="flex flex-col items-center gap-8 text-center"
     >
-      <h2 id="form-title" className="relative z-10 mb-8 font-display text-display">
+      <h2 data-reveal="title" id="form-title" className="relative z-10 mb-8 font-display text-display">
         Let’s work together!
       </h2>
 
@@ -18,7 +18,7 @@ export default function Form() {
 
       {/* колаж форми звисає нижче неї (від 768 — трохи, від 1024 — більше), тож рядок відсунуто, щоб не лежав на папері;
           relative z-10 — щоб у будь-якому разі був над колажем */}
-      <p className="relative z-10 font-mono text-small md:mt-8 md:text-body lg:mt-section">
+      <p data-reveal="text" className="relative z-10 font-mono text-small md:mt-8 md:text-body lg:mt-section">
         Prefer e-mail or LinkedIn?{" "}
         <Link
           href="/contact"

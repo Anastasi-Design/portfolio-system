@@ -1,0 +1,133 @@
+import { gsap, ScrollTrigger, SplitText } from "@/lib/gsap";
+
+/** Елемент починає з'являтися, коли його верх піднявся вище цієї частки висоти екрана. */
+const START = 0.88;
+/** Пауза між сусідами, які зайшли на екран разом (рядки списку, картки в ряду). */
+const STAGGER = 0.12;
+const MAX_WAIT = 0.6;
+
+/** На скільки пікселів фото відстає від скролу в кожен бік. */
+export const parallaxShift = () => (window.innerWidth >= 1024 ? 24 : 12);
+
+const roleOf = (element: HTMLElement) => element.dataset.reveal ?? element.dataset.intro;
+
+/** Готова до запуску поява одного елемента: одразу ставить його в початковий стан. */
+function createReveal(element: HTMLElement) {
+  // lazy: false — початкові стилі записуються одразу, інакше вміст міг би блимнути
+  const base = { paused: true, lazy: false, ease: "power2.out" };
+
+  switch (roleOf(element)) {
+    case "title": {
+      const split = SplitText.create(element, { type: "words" });
+      return gsap.from(split.words, {
+        ...base,
+        opacity: 0,
+        y: 40,
+        duration: 0.5,
+        stagger: { amount: 0.3 },
+        // після появи заголовок знову звичайний текст
+        onComplete: () => split.revert(),
+      });
+    }
+    case "line":
+      return gsap.from(element, {
+        ...base,
+        scaleX: 0,
+        transformOrigin: "left center",
+        duration: 0.8,
+        ease: "power2.inOut",
+        clearProps: "transform,transformOrigin",
+      });
+    case "photo":
+      // від'ємні краї: фото всередині рухається за скролом, і рамка не має його обрізати
+      return gsap.fromTo(
+        element,
+        { clipPath: "inset(-10% 0% 110% 0%)" },
+        { ...base, clipPath: "inset(-10% 0% -10% 0%)", duration: 0.8, clearProps: "clipPath" },
+      );
+    default:
+      return gsap.from(element, {
+        ...base,
+        opacity: 0,
+        y: 40,
+        duration: 0.6,
+        clearProps: "opacity,transform",
+      });
+  }
+}
+
+/** Фото трохи відстає від скролу. Рухається вміст рамки, сама рамка стоїть на місці. */
+function createParallax(frame: HTMLElement) {
+  const photo = frame.firstElementChild;
+  if (!photo) return;
+  gsap.fromTo(
+    photo,
+    { y: () => parallaxShift() },
+    {
+      y: () => -parallaxShift(),
+      ease: "none",
+      scrollTrigger: {
+        trigger: frame,
+        start: "top bottom",
+        end: "bottom top",
+        scrub: true,
+        invalidateOnRefresh: true,
+      },
+    },
+  );
+}
+
+/**
+ * Поява елементів при скролі. Кожен з'являється один раз: атрибут `data-revealed` лишається на ньому,
+ * тож після повернення на сторінку він одразу видимий.
+ * Викликати всередині useGSAP; повертає функцію, яку треба викликати при прибиранні.
+ */
+export function revealOnScroll(elements: HTMLElement[]) {
+  let active = true;
+
+  elements.filter((element) => roleOf(element) === "photo").forEach(createParallax);
+
+  const reveals = new Map(
+    elements
+      .filter((element) => !("revealed" in element.dataset))
+      .map((element) => [element, createReveal(element)]),
+  );
+
+  if (reveals.size > 0) {
+    ScrollTrigger.batch([...reveals.keys()], {
+      // елемент у самому низу сторінки не доїде до START, тому старт — не пізніше кінця скролу
+      start: (self) =>
+        Math.min(
+          self.trigger!.getBoundingClientRect().top + window.scrollY - window.innerHeight * START,
+          ScrollTrigger.maxScroll(window) - 2,
+        ),
+      end: "max",
+      once: true,
+      interval: 0.05,
+      onEnter: (batch) => {
+        if (!active) return;
+        // поки грає перший екран, те, що видно під ним, чекає своєї черги
+        let wait = document.querySelector("[data-intro-playing]") ? 0.5 : 0;
+        const lastWait = wait + MAX_WAIT;
+
+        for (const element of batch as HTMLElement[]) {
+          const reveal = reveals.get(element);
+          if (!reveal || "revealed" in element.dataset) continue;
+          element.dataset.revealed = "";
+
+          // уже прогорнули повз (перехід за посиланням, клавіша End) — показуємо без анімації
+          if (element.getBoundingClientRect().bottom < 0) {
+            reveal.progress(1);
+            continue;
+          }
+          reveal.delay(Math.min(wait, lastWait)).restart(true);
+          wait += STAGGER;
+        }
+      },
+    });
+  }
+
+  return () => {
+    active = false;
+  };
+}

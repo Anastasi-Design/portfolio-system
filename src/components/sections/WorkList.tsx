@@ -15,10 +15,11 @@ export default function WorkList({ works }: { works: Work[] }) {
 
       <ul className="grid gap-8 md:max-w-xl lg:max-w-none lg:grid-cols-2">
         {works.map((work, index) => (
-          // на першому екрані — верхній ряд (дві картки): кожна розкривається згори вниз разом із підписом
+          // на першому екрані — верхній ряд (дві картки): розкриваються згори вниз; решта — при скролі
           <li
             key={work.slug}
-            data-intro={index < 2 ? "photo" : undefined}
+            data-intro={index < 2 ? "card" : undefined}
+            data-reveal={index < 2 ? undefined : "card"}
             className="flex flex-col gap-4"
           >
             {/* назва кейсу на початку alt: це й назва посилання */}

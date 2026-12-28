@@ -1,3 +1,5 @@
+import { ScrollReveal } from "@/components/animations/ScrollReveal";
+import { SectionLine } from "@/components/animations/SectionLine";
 import { FirstScreen } from "@/components/animations/FirstScreen";
 import ContactInfo from "@/components/sections/ContactInfo";
 import ContactFormSection from "@/components/sections/ContactFormSection";
@@ -14,19 +16,25 @@ export default function ContactPage() {
   return (
     // шапка й футер — у layout; відстань між секціями — gap-section, як на головній
     <div className="flex flex-col gap-section pt-8">
-      <div className="border-b-8 border-accent px-6 pb-section md:px-8">
-        <FirstScreen className="mx-auto w-full max-w-page">
-          <ContactInfo />
-        </FirstScreen>
-      </div>
+      <ScrollReveal>
+        <div className="px-6 pb-section md:px-8">
+          <FirstScreen className="mx-auto w-full max-w-page">
+            <ContactInfo />
+          </FirstScreen>
+        </div>
+        <SectionLine />
+      </ScrollReveal>
 
       {/* overflow-x-clip: колаж за формою ширший за неї і на 768 виходив би за екран.
           pb-section — запас під колаж, що звисає нижче форми */}
-      <div className="overflow-x-clip border-b-8 border-accent px-6 pb-section md:px-8">
-        <div className="mx-auto w-full max-w-page">
-          <ContactFormSection />
+      <ScrollReveal className="overflow-x-clip">
+        <div className="px-6 pb-section md:px-8">
+          <div className="mx-auto w-full max-w-page">
+            <ContactFormSection />
+          </div>
         </div>
-      </div>
+        <SectionLine />
+      </ScrollReveal>
     </div>
   );
 }

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { draftMode } from "next/headers";
 import { notFound } from "next/navigation";
+import { ScrollReveal } from "@/components/animations/ScrollReveal";
+import { SectionLine } from "@/components/animations/SectionLine";
 import CaseStudy from "@/components/sections/CaseStudy";
 import OtherWorks from "@/components/sections/OtherWorks";
 import CaseText, { CaseTextBody } from "@/components/sections/CaseText";
@@ -40,17 +42,20 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
 
   return (
     // шапка й футер — у layout. Лінія accent під секцією відділяє її від футера, як на головній
-    <div className="border-b-8 border-accent px-6 pt-8 pb-section md:px-8">
-      <div className="mx-auto flex w-full max-w-page flex-col gap-section">
-        <CaseStudy work={work}>
-          {preview ? (
-            <CaseTextBody content={preview.content} loadImage={preview.loadImage} />
-          ) : (
-            <CaseText slug={slug} />
-          )}
-        </CaseStudy>
-        <OtherWorks works={otherWorks} />
+    <ScrollReveal>
+      <div className="px-6 pt-8 pb-section md:px-8">
+        <div className="mx-auto flex w-full max-w-page flex-col gap-section">
+          <CaseStudy work={work}>
+            {preview ? (
+              <CaseTextBody content={preview.content} loadImage={preview.loadImage} />
+            ) : (
+              <CaseText slug={slug} />
+            )}
+          </CaseStudy>
+          <OtherWorks works={otherWorks} />
+        </div>
       </div>
-    </div>
+      <SectionLine />
+    </ScrollReveal>
   );
 }

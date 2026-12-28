@@ -12,13 +12,13 @@ export default function OtherWorks({ works }: { works: Work[] }) {
       aria-labelledby="other-works-title"
       className="flex flex-col gap-8"
     >
-      <h2 id="other-works-title" className="font-display text-display">
+      <h2 data-reveal="title" id="other-works-title" className="font-display text-display">
         Other works
       </h2>
 
       <ul className="grid gap-8 md:max-w-xl lg:max-w-none lg:grid-cols-3">
         {works.map((work) => (
-          <li key={work.slug} className="flex flex-col gap-4">
+          <li key={work.slug} data-reveal="card" className="flex flex-col gap-4">
             <Card
               href={work.href}
               image={work.cover}

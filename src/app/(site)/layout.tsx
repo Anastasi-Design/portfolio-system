@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 import bgGrid from "@/assets/hero/bg-grid.jpg";
+import { ScrollRefresh } from "@/components/animations/ScrollRefresh";
+import { ScrollReveal } from "@/components/animations/ScrollReveal";
 import Header from "@/components/sections/Header";
 import Footer from "@/components/sections/Footer";
 import PreviewBar from "@/components/sections/PreviewBar";
@@ -16,14 +18,15 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
       {/* шапка і футер — спільні для всіх сторінок; сторінки їх не повторюють */}
       <Header />
       <HeaderHeight />
+      <ScrollRefresh />
 
       <main>{children}</main>
 
       {/* pt-section — та сама відстань від останньої секції сторінки, що й між секціями (gap-section) */}
       <div className="px-6 pt-section pb-8 md:px-8">
-        <div className="mx-auto w-full max-w-page">
+        <ScrollReveal className="mx-auto w-full max-w-page">
           <Footer />
-        </div>
+        </ScrollReveal>
       </div>
 
       <PreviewBar />
