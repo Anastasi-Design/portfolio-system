@@ -1,3 +1,4 @@
+import { FirstScreen } from "@/components/animations/FirstScreen";
 import Hero from "@/components/sections/Hero";
 import Works from "@/components/sections/Works";
 import About from "@/components/sections/About";
@@ -23,9 +24,9 @@ export default async function Home() {
     <div className="flex flex-col gap-section overflow-clip">
       {/* перший екран разом із шапкою з layout займає висоту екрана (min-h-first-screen);
           лінія знизу (як рамка CONTACT ME у шапці) відділяє його від наступної секції */}
-      <div className="flex min-h-first-screen flex-col border-b-8 border-accent">
+      <FirstScreen className="flex min-h-first-screen flex-col border-b-8 border-accent">
         <Hero />
-      </div>
+      </FirstScreen>
 
       {/* ширина контенту — max-w-page, відстань між секціями — gap-section.
           Під About така сама лінія на всю ширину, як під першим екраном; pb-section дає їй той самий відступ зверху, що й gap-section знизу */}

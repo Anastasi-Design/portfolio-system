@@ -1,3 +1,4 @@
+import { FirstScreen } from "@/components/animations/FirstScreen";
 import ContactInfo from "@/components/sections/ContactInfo";
 import ContactFormSection from "@/components/sections/ContactFormSection";
 import { pageMetadata } from "@/lib/metadata";
@@ -14,9 +15,9 @@ export default function ContactPage() {
     // шапка й футер — у layout; відстань між секціями — gap-section, як на головній
     <div className="flex flex-col gap-section pt-8">
       <div className="border-b-8 border-accent px-6 pb-section md:px-8">
-        <div className="mx-auto w-full max-w-page">
+        <FirstScreen className="mx-auto w-full max-w-page">
           <ContactInfo />
-        </div>
+        </FirstScreen>
       </div>
 
       {/* overflow-x-clip: колаж за формою ширший за неї і на 768 виходив би за екран.

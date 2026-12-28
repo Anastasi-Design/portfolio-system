@@ -11,25 +11,28 @@ export default function Hero() {
       className="flex flex-1 flex-col items-center gap-8 px-6 pb-8 md:px-8 lg:flex-row lg:items-center lg:justify-between"
     >
       <div className="flex max-w-xl flex-col items-start gap-8">
-        <h1 className="font-display text-display">
+        <h1 data-intro="title" className="font-display text-display">
           I design mobile app interfaces, from initial user flows to
           screens ready for development.
         </h1>
 
-        <p className="font-mono text-lead">
+        <p data-intro="text" className="font-mono text-lead">
           For startups and products about books and studying
         </p>
 
         {/* веде до форми заявки на цій самій сторінці */}
-        <Button
-          variant="primary"
-          size="lg"
-          href="/#contact"
-        >
-          CONTACT ME
-        </Button>
+        <div data-intro="action">
+          <Button
+            variant="primary"
+            size="lg"
+            href="/#contact"
+          >
+            CONTACT ME
+          </Button>
+        </div>
 
         <a
+          data-intro="action"
           href={CONTACT_MAILTO}
           className="font-display text-body underline hover:text-accent"
         >
@@ -37,7 +40,8 @@ export default function Hero() {
         </a>
       </div>
 
-      <div className="relative flex max-w-full flex-col items-center gap-4 lg:mt-8">
+      {/* підпис розкривається разом з ілюстрацією */}
+      <div data-intro="photo" className="relative flex max-w-full flex-col items-center gap-4 lg:mt-8">
         <Image
           src={catIllustration}
           alt="Illustration of a sleeping cat curled up on a stack of books"

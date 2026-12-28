@@ -9,13 +9,18 @@ export default function WorkList({ works }: { works: Work[] }) {
       aria-labelledby="work-list-title"
       className="flex flex-col gap-8"
     >
-      <h1 id="work-list-title" className="font-display text-display">
+      <h1 data-intro="title" id="work-list-title" className="font-display text-display">
         My works
       </h1>
 
       <ul className="grid gap-8 md:max-w-xl lg:max-w-none lg:grid-cols-2">
-        {works.map((work) => (
-          <li key={work.slug} className="flex flex-col gap-4">
+        {works.map((work, index) => (
+          // на першому екрані — верхній ряд (дві картки): кожна розкривається згори вниз разом із підписом
+          <li
+            key={work.slug}
+            data-intro={index < 2 ? "photo" : undefined}
+            className="flex flex-col gap-4"
+          >
             {/* назва кейсу на початку alt: це й назва посилання */}
             <Card
               href={work.href}

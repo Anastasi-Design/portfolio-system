@@ -12,23 +12,23 @@ export default function AboutMe() {
       className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between"
     >
       <div className="flex max-w-2xl flex-col gap-8">
-        <h1 id="about-me-title" className="max-w-xl font-display text-display">
+        <h1 data-intro="title" id="about-me-title" className="max-w-xl font-display text-display">
           Hi! My name is Anastasiia and here’s some info about me:
         </h1>
 
         <div className="flex flex-col gap-4 font-mono text-small md:text-body">
-          <p>
+          <p data-intro="text">
             I’ve never held any actual projects before, however I had a lot
             of <strong>practice on study-projects</strong>.
           </p>
-          <p>
+          <p data-intro="text">
             I have experience of working in a <strong>team and solo</strong>.
           </p>
-          <p>
+          <p data-intro="text">
             I’ve been studying design for nearly <strong>4 years</strong> now
             and I have a constantly growing portfolio.
           </p>
-          <p>
+          <p data-intro="text">
             I chose design because I love knowing that the things I draw will
             be <strong>useful</strong> for people not just as something
             pretty, but as something <strong>usable</strong> too.
@@ -37,7 +37,7 @@ export default function AboutMe() {
       </div>
 
       <div className="flex flex-col items-center gap-8 lg:w-5/12 lg:shrink-0">
-        <figure className="flex w-full max-w-xl flex-col items-center gap-6">
+        <figure data-intro="photo" className="flex w-full max-w-xl flex-col items-center gap-6">
           <Image
             src={photo}
             alt="Anastasiia standing on a rocky seashore, looking out at the sea"
@@ -51,9 +51,11 @@ export default function AboutMe() {
         </figure>
 
         {/* заклик наприкінці — веде на сторінку контактів */}
-        <Button variant="primary" href="/contact">
-          LET’S WORK TOGETHER!
-        </Button>
+        <div data-intro="action">
+          <Button variant="primary" href="/contact">
+            LET’S WORK TOGETHER!
+          </Button>
+        </div>
       </div>
     </section>
   );

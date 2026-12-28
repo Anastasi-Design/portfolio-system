@@ -1,3 +1,4 @@
+import { FirstScreen } from "@/components/animations/FirstScreen";
 import AboutMe from "@/components/sections/AboutMe";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -12,9 +13,9 @@ export default function AboutPage() {
   return (
     // шапка й футер — у layout. Лінія accent під секцією відділяє її від футера, як на головній
     <div className="border-b-8 border-accent px-6 pt-8 pb-section md:px-8">
-      <div className="mx-auto w-full max-w-page">
+      <FirstScreen className="mx-auto w-full max-w-page">
         <AboutMe />
-      </div>
+      </FirstScreen>
     </div>
   );
 }
