@@ -52,7 +52,10 @@ export default function Works({ works }: { works: Work[] }) {
       {/* 375/768: картка на всю ширину, під нею «<  точки  >».
           1024/1440: «<  мала · велика · мала  >», точки окремим рядком під ними. */}
       <div className="flex w-full flex-wrap items-center justify-center gap-x-6 gap-y-8 lg:gap-x-4">
-        <div className="order-1 flex w-full items-center justify-center gap-4 lg:order-2 lg:w-auto lg:flex-1 lg:gap-6">
+        <div
+          data-reveal-group=""
+          className="order-1 flex w-full items-center justify-center gap-4 lg:order-2 lg:w-auto lg:flex-1 lg:gap-6"
+        >
           {showSides && (
             <div data-reveal="card" className="hidden lg:block lg:w-1/4">
               <Card key={cards[prev].href} {...cards[prev]} sizes="25vw" />

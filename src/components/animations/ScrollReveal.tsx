@@ -18,6 +18,8 @@ interface ScrollRevealProps {
  * - `photo` — рамка навколо фото: розкривається згори вниз, фото всередині трохи рухається за скролом;
  * - `text`, `item`, `card` — абзац, рядок списку, картка: піднімаються, сусіди по черзі.
  *
+ * `data-reveal-group` на спільній обгортці: елементи всередині стартують разом, коли заходить уся група.
+ *
  * `Button` познач на обгортці: у неї свій `transition-opacity`.
  */
 export function ScrollReveal({ children, className }: ScrollRevealProps) {

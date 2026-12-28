@@ -2,14 +2,28 @@ import { gsap, ScrollTrigger, SplitText } from "@/lib/gsap";
 
 /** Елемент починає з'являтися, коли його верх піднявся вище цієї частки висоти екрана. */
 const START = 0.88;
+/** Картка велика, тому чекає, поки її видно трохи більше. */
+const CARD_START = 0.8;
 /** Пауза між сусідами, які зайшли на екран разом (рядки списку, картки в ряду). */
 const STAGGER = 0.12;
-const MAX_WAIT = 0.6;
+/** Картки кейсів ідуть помітно одна за одною. */
+const CARD_STAGGER = 0.25;
+const MAX_WAIT = 0.8;
 
 /** На скільки пікселів фото відстає від скролу в кожен бік. */
 export const parallaxShift = () => (window.innerWidth >= 1024 ? 24 : 12);
 
 const roleOf = (element: HTMLElement) => element.dataset.reveal ?? element.dataset.intro;
+
+/**
+ * Де починається поява. Елементи всередині `data-reveal-group` стартують разом, коли заходить уся група:
+ * тоді черга йде зліва направо, навіть якщо картки різної висоти.
+ */
+function startOf(element: HTMLElement) {
+  const line = roleOf(element) === "card" ? CARD_START : START;
+  const target = element.closest("[data-reveal-group]") ?? element;
+  return target.getBoundingClientRect().top + window.scrollY - window.innerHeight * line;
+}
 
 /** Готова до запуску поява одного елемента: одразу ставить його в початковий стан. */
 function createReveal(element: HTMLElement) {
@@ -97,10 +111,7 @@ export function revealOnScroll(elements: HTMLElement[]) {
     ScrollTrigger.batch([...reveals.keys()], {
       // елемент у самому низу сторінки не доїде до START, тому старт — не пізніше кінця скролу
       start: (self) =>
-        Math.min(
-          self.trigger!.getBoundingClientRect().top + window.scrollY - window.innerHeight * START,
-          ScrollTrigger.maxScroll(window) - 2,
-        ),
+        Math.min(startOf(self.trigger as HTMLElement), ScrollTrigger.maxScroll(window) - 2),
       end: "max",
       once: true,
       interval: 0.05,
@@ -115,13 +126,14 @@ export function revealOnScroll(elements: HTMLElement[]) {
           if (!reveal || "revealed" in element.dataset) continue;
           element.dataset.revealed = "";
 
-          // уже прогорнули повз (перехід за посиланням, клавіша End) — показуємо без анімації
-          if (element.getBoundingClientRect().bottom < 0) {
+          // уже прогорнули повз (перехід за посиланням, клавіша End) або елемента на цій ширині немає
+          // (бічні картки каруселі до 1024) — показуємо без анімації, місця в черзі він не займає
+          if (element.getClientRects().length === 0 || element.getBoundingClientRect().bottom < 0) {
             reveal.progress(1);
             continue;
           }
           reveal.delay(Math.min(wait, lastWait)).restart(true);
-          wait += STAGGER;
+          wait += roleOf(element) === "card" ? CARD_STAGGER : STAGGER;
         }
       },
     });

@@ -15,7 +15,7 @@ export default function WorkList({ works }: { works: Work[] }) {
 
       <ul className="grid gap-8 md:max-w-xl lg:max-w-none lg:grid-cols-2">
         {works.map((work, index) => (
-          // на першому екрані — верхній ряд (дві картки): розкриваються згори вниз; решта — при скролі
+          // на першому екрані — верхній ряд (дві картки): виходять одна за одною після заголовка; решта — так само, коли ряд заходить на екран
           <li
             key={work.slug}
             data-intro={index < 2 ? "card" : undefined}

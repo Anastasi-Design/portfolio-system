@@ -8,7 +8,7 @@ import { parallaxShift, revealOnScroll } from "./reveal";
  * Хто за ким з'являється. `next` — через скільки секунд після початку цієї групи стартує наступна,
  * `spread` — на скільки розтягнута черга всередині групи (слова заголовка, абзаци).
  * Весь вихід — до 1,5 с; відсутня група пропускається разом зі своєю паузою.
- * `photo` і `card` розкриваються згори вниз; на одній сторінці буває щось одне.
+ * `photo` розкривається згори вниз, решта піднімається; `photo` і `card` на одній сторінці разом не бувають.
  */
 const steps = [
   { role: "label", duration: 0.5, spread: 0, next: 0.15 },
@@ -16,7 +16,7 @@ const steps = [
   { role: "text", duration: 0.5, spread: 0.15, next: 0.2 },
   { role: "action", duration: 0.5, spread: 0.1, next: 0.15 },
   { role: "photo", duration: 0.7, spread: 0, next: 0 },
-  { role: "card", duration: 0.7, spread: 0.1, next: 0 },
+  { role: "card", duration: 0.6, spread: 0.25, next: 0 },
 ] as const;
 
 interface FirstScreenProps {
@@ -57,7 +57,9 @@ export function FirstScreen({ children, className }: FirstScreenProps) {
         // що видно одразу — у спільний вихід, що нижче екрана — при скролі
         const isBelow = (element: HTMLElement) =>
           "revealed" in element.dataset ||
-          element.getBoundingClientRect().top + window.scrollY >= window.innerHeight;
+          element.getBoundingClientRect().top + window.scrollY >=
+            // картка, від якої видно лише край, теж чекає скролу
+            window.innerHeight * (element.dataset.intro === "card" ? 0.9 : 1);
         const below = all.filter(isBelow);
         const visible = all.filter((element) => !below.includes(element));
         const stopReveal = revealOnScroll(below);
@@ -96,11 +98,11 @@ export function FirstScreen({ children, className }: FirstScreenProps) {
           const elements = visible.filter((element) => element.dataset.intro === role);
           if (elements.length === 0) continue;
 
-          if (role === "photo" || role === "card") {
+          if (role === "photo") {
             timeline.fromTo(
               elements,
               { clipPath: "inset(0% 0% 100% 0%)" },
-              { clipPath: "inset(0% 0% 0% 0%)", duration, stagger: { amount: spread }, clearProps: "clipPath" },
+              { clipPath: "inset(0% 0% 0% 0%)", duration, clearProps: "clipPath" },
               at,
             );
           } else {
@@ -109,7 +111,7 @@ export function FirstScreen({ children, className }: FirstScreenProps) {
               split ? split.words : elements,
               {
                 autoAlpha: 0,
-                y: 24,
+                y: role === "card" ? 40 : 24,
                 duration,
                 stagger: { amount: spread },
                 clearProps: "opacity,visibility,transform",
