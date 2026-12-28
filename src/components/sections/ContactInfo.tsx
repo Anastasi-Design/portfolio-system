@@ -15,7 +15,7 @@ const channels = [
 ];
 
 const linkClasses =
-  "rounded-control underline hover:text-accent focus:not-focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
+  "rounded-control underline hover:bg-accent focus:not-focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
 
 type CopyStatus = "idle" | "copied" | "failed";
 

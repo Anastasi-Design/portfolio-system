@@ -64,11 +64,11 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   className="group flex items-center gap-8 rounded-control font-mono text-body focus:not-focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
                 >
-                  {/* іконка: квадрат accent, знак — колір surface; на ховер знак темніє */}
-                  <span className="flex bg-accent p-3 text-surface group-hover:text-ink">
+                  {/* іконка: квадрат accent, знак — ink (surface на accent має контраст лише 2,5:1); на ховер підсвічується назва */}
+                  <span className="flex bg-accent p-3 text-ink">
                     <Icon />
                   </span>
-                  <span className="underline group-hover:text-accent">{label}</span>
+                  <span className="underline group-hover:bg-accent">{label}</span>
                 </a>
               </li>
             ))}
@@ -82,7 +82,7 @@ export default function Footer() {
               <li key={href} data-reveal="item">
                 <a
                   href={href}
-                  className="rounded-control font-mono text-body underline hover:text-accent focus:not-focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                  className="rounded-control font-mono text-body underline hover:bg-accent focus:not-focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
                 >
                   {label}
                 </a>

@@ -23,7 +23,7 @@ export default function About() {
         <a
           data-reveal="item"
           href="/about"
-          className="self-start rounded-control font-display text-body underline hover:text-accent focus:not-focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          className="self-start rounded-control font-display text-body underline hover:bg-accent focus:not-focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
         >
           More about me
         </a>

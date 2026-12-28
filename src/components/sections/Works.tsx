@@ -107,7 +107,7 @@ export default function Works({ works }: { works: Work[] }) {
       <a
         data-reveal="item"
         href="/work"
-        className="rounded-control font-display text-body underline hover:text-accent focus:not-focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        className="rounded-control font-display text-body underline hover:bg-accent focus:not-focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
       >
         See all my works
       </a>

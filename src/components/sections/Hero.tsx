@@ -34,7 +34,7 @@ export default function Hero() {
         <a
           data-intro="action"
           href={CONTACT_MAILTO}
-          className="font-display text-body underline hover:text-accent"
+          className="font-display text-body underline hover:bg-accent"
         >
           {CONTACT_EMAIL}
         </a>

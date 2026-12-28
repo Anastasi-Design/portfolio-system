@@ -21,7 +21,7 @@ export default function Form() {
         Prefer e-mail or LinkedIn?{" "}
         <a
           href="/contact"
-          className="rounded-control font-display underline hover:text-accent focus:not-focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          className="rounded-control font-display underline hover:bg-accent focus:not-focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
         >
           See all my contacts
         </a>

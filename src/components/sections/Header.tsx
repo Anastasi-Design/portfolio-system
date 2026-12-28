@@ -29,7 +29,7 @@ export default function Header() {
       <a
         href="/"
         aria-current={pathname === "/" ? "page" : undefined}
-        className="rounded-control font-display text-body hover:text-accent focus:not-focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        className="rounded-control font-display text-body hover:bg-accent focus:not-focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
       >
         Anastasi-Design
       </a>
