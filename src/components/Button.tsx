@@ -78,9 +78,9 @@ export function Button(props: ButtonProps) {
 
   const descriptionId = useId();
 
-  // outline-transparent: у фокусі контур проявляється за ті самі 200 мс, а не вискакує
+  // контур фокуса видно одразу: не роби його прозорим у спокої, бо transition проявляв би його 200 мс
   const base =
-    "inline-flex items-center justify-center font-display text-body rounded-control border-2 outline-transparent transition duration-200 focus:not-focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
+    "inline-flex items-center justify-center font-display text-body rounded-control border-2 transition duration-200 focus:not-focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
 
   const variantClasses = disabled
     ? "border-ink-muted bg-surface text-ink-muted cursor-not-allowed"

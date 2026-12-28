@@ -77,7 +77,7 @@ export function FormField({
         disabled={disabled}
         aria-invalid={error || undefined}
         aria-describedby={showError ? errorId : undefined}
-        className={`w-full rounded-control border-2 ${paddingClass} ${textClass} placeholder:text-ink-muted outline-transparent transition-colors duration-200 focus:not-focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${stateClasses} ${className ?? ""}`}
+        className={`w-full rounded-control border-2 ${paddingClass} ${textClass} placeholder:text-ink-muted transition-colors duration-200 focus:not-focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${stateClasses} ${className ?? ""}`}
         {...props}
       />
       {showError ? (

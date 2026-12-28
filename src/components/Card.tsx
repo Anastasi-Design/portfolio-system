@@ -60,7 +60,7 @@ export function Card({
         onClick={(event) => {
           if (disabled) event.preventDefault();
         }}
-        className={`group block overflow-hidden rounded-card border-3 bg-surface outline-transparent transition duration-200 focus:not-focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${stateClasses}`}
+        className={`group block overflow-hidden rounded-card border-3 bg-surface transition duration-200 focus:not-focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${stateClasses}`}
       >
         <Image
           src={image}

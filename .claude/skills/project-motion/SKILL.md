@@ -77,6 +77,7 @@ GSAP для hover, focus і active не використовуй.
 - `transition duration-200`, збільшення обкладинки - `duration-300`. Клас `transition-colors` без тривалості дає 150 мс, це теж у межах. Поза 150–300 мс не виходь.
 - Розмір змінюй лише через `scale` і лише з `motion-safe:`: `motion-safe:active:scale-97`, `motion-safe:group-hover:scale-105`. Зміна кольору й прозорості - без цього префікса.
 - Що є на hover, має бути видно й на `focus-visible`.
+- Контур фокуса видно одразу, він не проявляється плавно: не став `outline-transparent` поруч із `transition`.
 - Змінив стан компонента - онови його історію в Storybook.
 
 ## Перехід між сторінками
