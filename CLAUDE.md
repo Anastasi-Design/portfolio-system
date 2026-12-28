@@ -7,6 +7,7 @@ UI/UX-портфоліо (Anastasi-Design): дизайнерка мобільн�
 - Next.js (App Router)
 - TypeScript
 - Tailwind CSS v4 (токени оголошені в `@theme`, стандартні шкали кольорів/тексту/радіусів скинуті)
+- GSAP (`gsap`, `@gsap/react`) — усі анімації сайту
 - Storybook — документація дизайн-системи окремо від сайту
 - Keystatic — адмінка кейсів у GitHub-режимі (`/keystatic`, локально й на живому сайті): «Зберегти» створює коміт у репозиторії, тому перед роботою роби `git pull`
 - Деплой на Vercel
@@ -71,6 +72,18 @@ UI/UX-портфоліо (Anastasi-Design): дизайнерка мобільн�
 - **ContactForm** (`ContactForm.tsx`) — форма заявки (Name, E-Mail, опис проєкту, Send, колаж і підпис «I’ll reply in 2-3 days!»). Один компонент для головної (`#contact`) і `/contact`; секції, `id` і заголовка в ньому немає. Пропи: `action` (серверна дія `sendContactForm`). Стани: default, надсилання («Sending…», `aria-busy`), успіх, помилка відправлення (введене лишається), помилки полів.
 - **LanguageSwitch** (`LanguageSwitch.tsx`) — перемикач мови UA/EN. Пропи: `value` (`"UA" | "EN"`), `onChange`. Стани: активний варіант (`bg-accent`, `aria-pressed`), неактивний (`ink-muted`), hover, focus.
 
+# Анімації
+
+Для анімацій використовуємо GSAP. Інших бібліотек анімацій не додавати. Прості hover-переходи кнопок, полів і карток лишаються на класах Tailwind (`transition-*`).
+
+- `src/lib/gsap.ts` — спільне налаштування: тут реєструються плагіни. `gsap`, `ScrollTrigger` і `useGSAP` імпортуй лише звідси (`@/lib/gsap`), не напряму з пакетів.
+- `src/components/animations/` — код самих анімацій: один файл — один ефект (поява блоку при скролі, послідовна поява карток). Це клієнтські обгортки (`"use client"`), у які секція загортає свій вміст; сама секція лишається серверною. Теки ще немає — створи її разом із першою анімацією.
+- Анімацію запускай у `useGSAP()` зі `scope` на обгортку: хук сам прибирає її при переході на іншу сторінку.
+- Анімуй лише `transform` (`x`, `y`, `scale`) і `opacity`/`autoAlpha`, не розміри й відступи: інакше сторінка стрибає (CLS).
+- Перший екран (`Hero`) не ховай перед появою: це погіршує LCP.
+- Рух вмикай через `gsap.matchMedia()` лише за `(prefers-reduced-motion: no-preference)`; без нього вміст одразу видимий.
+- Після нової анімації на головній повтори замір із [docs/performance.md](docs/performance.md) (після публікації).
+
 # Правила
 
 - Кольори, розміри тексту, радіуси й пропорції — тільки з токенів вище. Нових кольорів не додавати.
@@ -97,4 +110,5 @@ UI/UX-портфоліо (Anastasi-Design): дизайнерка мобільн�
 - Опис сторінки «Контакти» (`/contact`): [docs/contact.md](docs/contact.md)
 - Опис сторінок робіт (`/work`, `/work/<slug>`), чернетки: [docs/work.md](docs/work.md)
 - Адмінка кейсів Keystatic (`/keystatic`, вхід через GitHub, ключі): [docs/keystatic.md](docs/keystatic.md)
+- Швидкість головної (заміри на Mobile, точка відліку до анімацій): [docs/performance.md](docs/performance.md)
 - Storybook (документація дизайн-системи): `npm run storybook` → http://localhost:6006. Сторінка токенів — `src/foundations/Tokens.mdx` (Foundations/Tokens).
