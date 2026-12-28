@@ -49,7 +49,7 @@ export function Card({
 
   const stateClasses = disabled
     ? "border-ink-muted cursor-not-allowed"
-    : "border-ink hover:border-accent";
+    : "border-ink hover:border-accent focus-visible:border-accent active:border-accent motion-safe:active:scale-98";
 
   return (
     <div className={`flex flex-col gap-2 ${className ?? ""}`}>
@@ -60,13 +60,13 @@ export function Card({
         onClick={(event) => {
           if (disabled) event.preventDefault();
         }}
-        className={`group block overflow-hidden rounded-card border-3 bg-surface transition-colors focus:not-focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${stateClasses}`}
+        className={`group block overflow-hidden rounded-card border-3 bg-surface outline-transparent transition duration-200 focus:not-focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${stateClasses}`}
       >
         <Image
           src={image}
           alt={alt}
           sizes={sizes}
-          className={`aspect-cover h-auto w-full object-cover transition-transform ${disabled ? "opacity-50" : "group-hover:scale-105"}`}
+          className={`aspect-cover h-auto w-full object-cover transition-transform duration-300 ${disabled ? "opacity-50" : "motion-safe:group-hover:scale-105 motion-safe:group-focus-visible:scale-105"}`}
         />
       </a>
 

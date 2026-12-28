@@ -22,7 +22,7 @@ export interface TextareaFieldProps
  * Багаторядкове текстове поле форми з підписом над ним.
  * Виглядає і поводиться так само, як `FormField`, але для довшого тексту.
  *
- * Токени: `text-body` (`md`), `text-small` (`sm`), `rounded-control`, `ink-muted`, `surface`, `ink`, `danger`.
+ * Токени: `text-body` (`md`), `text-small` (`sm`), `rounded-control`, `ink-muted`, `surface`, `canvas`, `ink`, `danger`.
  *
  * Використовуй для вільного тексту в кілька речень (опис проєкту, повідомлення).
  * Не використовуй для короткого однорядкового вводу — для цього є `FormField`.
@@ -54,8 +54,8 @@ export function TextareaField({
   const stateClasses = disabled
     ? "border-ink-muted bg-surface text-ink-muted cursor-not-allowed"
     : error
-      ? "border-danger bg-surface text-ink"
-      : "border-ink-muted bg-surface text-ink hover:border-ink";
+      ? "border-danger bg-surface text-ink active:bg-canvas"
+      : "border-ink-muted bg-surface text-ink hover:border-ink focus-visible:border-ink active:border-ink active:bg-canvas";
 
   return (
     <div className="flex w-full flex-col items-start gap-2">
@@ -68,7 +68,7 @@ export function TextareaField({
         disabled={disabled}
         aria-invalid={error || undefined}
         aria-describedby={showError ? errorId : undefined}
-        className={`w-full resize-y rounded-control border-2 ${paddingClass} ${textClass} placeholder:text-ink-muted transition-colors focus:not-focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${stateClasses} ${className ?? ""}`}
+        className={`w-full resize-y rounded-control border-2 ${paddingClass} ${textClass} placeholder:text-ink-muted outline-transparent transition-colors duration-200 focus:not-focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${stateClasses} ${className ?? ""}`}
         {...props}
       />
       {showError ? (
