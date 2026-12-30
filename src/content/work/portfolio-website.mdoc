@@ -1,0 +1,109 @@
+---
+title: My portfolio website
+role: UI/UX Designer
+year: 2026
+order: 4
+tags:
+  - Web design
+  - Portfolio
+  - AI tools
+  - Study project
+summary: My own website, designed in Figma and built with an AI assistant.
+cover: cover.webp
+coverAlt: Home page of the Anastasi-Design website with a drawing of a cat sleeping on books
+draft: false
+ogImage: ogImage.jpg
+---
+Study project: I made this website, my own portfolio, during the AI UI/UX Engineering course.
+
+## In short
+
+This is the case about the website you are on. I needed a place to show my works and to get requests from clients. I designed it in Figma and built it with an AI assistant, Claude Code.
+
+## Challenge
+
+The website is for startups and for products about books and studying. A visitor should quickly understand what this website is and why it exists, and have an easy way to write to me.
+
+I had about six weeks, from the middle of November to the end of December 2026. The deadlines and the tasks of the course set the limits.
+
+## My role and tools
+
+I made the design, the illustrations and all the decisions. Claude Code wrote the code from my tasks. It also helped with some texts: mostly it put my short sentences together.
+
+- Figma: the design of the pages.
+- Sketchbook: I drew all the cats in it.
+- Claude Code: code, fixes and checks.
+- Storybook: a library of buttons, fields and cards with all their states.
+- GSAP: animations.
+- Keystatic: an admin page where I add my works.
+- GitHub and Vercel: storing the code and publishing the website.
+- Resend: sending requests from the form to my e-mail.
+- PageSpeed Insights: checking the speed.
+
+## Decisions
+
+- A carousel for my works. The plan had three separate blocks on the home page. I chose a carousel: it looks more interesting, and it is easier to look through the projects.
+- E-mail and a form for contacts. The plan had a “Write in Telegram” button. I decided that e-mail looks more professional, and I did not want to share my personal Telegram.
+- An animated first screen. Before the animations, the home page scored 100 for speed on mobile, and its main content appeared in 0.9 seconds. After them it was 97 and about 2.5 seconds. I could make the heading appear at once, but I kept the animation, because the score was still good.
+
+This is how the carousel looks on a computer and on a phone:
+
+![“My works” carousel on a computer and on a phone, with arrows and dots under the cards](carousel.webp)
+
+## Prompts
+
+I wrote to Claude in Ukrainian. Here are three real examples.
+
+### Text size on a phone
+
+First prompt: «створи новий елемент тексту з розміром 12 px» (create a new text style, 12 px).
+
+The text became too small. Next prompt: «давай трохи збільшимо текст. який оптимальний розмір?» (let’s make the text a bit bigger, what is the best size?).
+
+Before: 12 px. After: 16 px with more space between the lines.
+
+### An empty strip under the form
+
+First prompt: «зайшла на сайт, у мене зараз внизу після форми біла лінія. прибери її» (there is a white line under the form, remove it).
+
+Claude cut off the extra space, but I still saw the strip, because the new version was not published yet. Next prompt: «у мене нічого не змінилося. Досі бачу білу лінію. Хоча б заповни її заднім фонос» (nothing changed, I still see it, at least fill it with the background).
+
+Before: an empty strip under the form. After: the grid covers the whole page.
+
+![Bottom of the home page: first with an empty strip under the form, then with the grid behind the whole form](form-before-after.webp)
+
+### Animation of the first screen
+
+This prompt came from the course: «Оживи перший екран кожної сторінки. Коли сторінка відкривається, елементи з'являються по черзі: мітка, заголовок по словах, текст, кнопки, фото розкривається згори вниз. Увесь вихід займає до 1,5 секунди. Екран не має блимати до початку анімації.» (animate the first screen of every page: elements appear one by one, in up to 1.5 seconds, without blinking).
+
+I added one line: «На екранах, де якихось елементів немає – пропусти їх» (if a screen does not have some of the elements, skip them).
+
+Before: everything appeared at once. After: the elements appear one after another. I looked at the result on my computer first and only then published it.
+
+## Where AI got it wrong
+
+Claude made the icons in the footer easier to see: it changed them from white to black. But black was also their hover colour, so the icons stopped reacting to the mouse. Claude did not notice it, I did. It suggested a new hover effect, but I chose to bring the first version back.
+
+## Plan and result
+
+In the first week I made a plan of the website. This is what changed:
+
+- Contacts. Plan: a Telegram button and no contact page. Now: e-mail, a form and a contact page. Why: e-mail looks more professional, and I changed my mind about sharing my personal Telegram.
+- Prices. Plan: a block with approximate prices. Now: no prices. Why: the price would vary a lot, and I did not want to scare clients away.
+- Works. Plan: three separate blocks, with the health tracker as the main one. Now: one carousel, and the bakery goes first in the list of works. Why: a carousel is easier to look through, and the bakery is the brightest project visually.
+- Languages. Plan: Ukrainian and English. Now: English only. Why: I did not have time to set up the translation.
+- Animations. Plan: none. Now: on every page. Why: it was a task of the course.
+
+## Result
+
+A working website with my projects, a page about me, a contact form and an admin page for new works. Below are the first version from November and the website now.
+
+![First screen in two versions: the first one from November and the current one with a new name, a thicker button border and an e-mail address](first-and-now.webp)
+
+I will know that it works if requests come in and if people understand what this website is and why it exists.
+
+## What I learned
+
+I learned to work with AI and to talk about my own projects.
+
+Today I would start with the translation earlier, so that the website is in both languages from the beginning.
