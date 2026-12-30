@@ -64,8 +64,8 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   className="group flex items-center gap-8 rounded-control font-mono text-body focus:not-focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
                 >
-                  {/* іконка: квадрат accent, знак — ink (surface на accent має контраст лише 2,5:1); на ховер підсвічується назва */}
-                  <span className="flex bg-accent p-3 text-ink">
+                  {/* іконка: квадрат accent, знак — surface, на ховер і фокус темніє до ink; контраст у спокої лише 2,5:1 — свідомий вибір, поруч є текстова назва */}
+                  <span className="flex bg-accent p-3 text-surface transition-colors duration-200 group-hover:text-ink group-focus-visible:text-ink">
                     <Icon />
                   </span>
                   <span className="underline group-hover:bg-accent">{label}</span>
